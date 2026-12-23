@@ -118,7 +118,7 @@ details.fold summary small{font-size:12px;font-weight:400;color:var(--mu)}
 </main>
 <script>
 (function(){'use strict';
-var APPV='2.1';
+var APPV='2.3';
 var SKEY='mb_rep_settings',DKEY='mb_rep_data',LKEY='mb_rep_lang',UKEY='mb_rep_ui';
 var DEF={mailUrl:'https://script.google.com/macros/s/AKfycbzPbLxHSnNRd4hTyZ98Xjr0BYrgDhpABCywbIvF5fcPChPRHxSz9MOXS4IZVarpleXP/exec',mailKey:''};
 var S=JSON.parse(localStorage.getItem(SKEY)||'{}');Object.keys(DEF).forEach(function(k){if(!S[k]&&DEF[k])S[k]=DEF[k];});
@@ -145,7 +145,7 @@ var TE={"Manikanta Borewells – Reports":"మణికంఠ బోర్‌వ
 "Vendor bills ₹":"సరఫరాదారు బిల్లులు ₹","Profit per bore":"ప్రతి బోరు లాభం","Drilling per month":"నెలవారీ డ్రిల్లింగ్","Vendor payments":"సరఫరాదారు చెల్లింపులు","Expenses":"ఖర్చులు","📜 Activity":"📜 కార్యకలాపాలు","Activity log":"కార్యకలాపాల లాగ్",
 "Each bore":"ప్రతి బోరు","Each payment":"ప్రతి చెల్లింపు","Each change":"ప్రతి మార్పు","Each entry":"ప్రతి ఎంట్రీ","Diesel ₹":"డీజిల్ ₹","Casing ₹":"కేసింగ్ ₹","Bits & hammers ₹":"బిట్లు & హామర్లు ₹","Company exp. ₹":"కంపెనీ ఖర్చు ₹","Total cost ₹":"మొత్తం ఖర్చు ₹","Margin %":"మార్జిన్ %",
 "Working days":"పని రోజులు","Ft per day":"రోజుకు అడుగులు","Pass %":"పాస్ %","Diesel L / 100 ft":"100 అడుగులకు డీజిల్ లీ.","Payments":"చెల్లింపులు","Entries":"ఎంట్రీలు","Type":"రకం","Category":"వర్గం","Paid to":"ఎవరికి","App":"యాప్","Action":"చర్య","Kind":"రకం","Count":"సంఖ్య","Billed?":"బిల్ అయిందా?","Bore log?":"బోర్ లాగ్ ఉందా?",
-"not billed":"బిల్ కాలేదు","no bore log":"బోర్ లాగ్ లేదు","Salaries due":"జీతాల బాకీ","Salary due ₹":"జీతం బాకీ ₹","Cut money out ₹":"కోత బాకీ ₹","Chart":"గ్రాఫ్","Tap a column heading to chart it.":"గ్రాఫ్ కోసం కాలమ్ పేరు నొక్కండి.","Pick dates – From / To":"తేదీలు ఎంచుకోండి – నుండి / వరకు","Salaries ₹":"జీతాలు ₹","Profit ₹":"లాభం ₹","Company":"కంపెనీ","bores":"బోర్లు","Version":"వెర్షన్"};
+"not billed":"బిల్ కాలేదు","no bore log":"బోర్ లాగ్ లేదు","Salaries due":"జీతాల బాకీ","Salary due ₹":"జీతం బాకీ ₹","Cut money out ₹":"కోత బాకీ ₹","Chart":"గ్రాఫ్","entries in the Google Sheet for this report.":"ఈ రిపోర్టుకు గూగుల్ షీట్‌లో ఎంట్రీలు.","have no readable date.":"వాటికి తేదీ చదవలేకపోయాం.","No entries yet in the Google Sheet for this report.":"ఈ రిపోర్టుకు గూగుల్ షీట్‌లో ఇంకా ఎంట్రీలు లేవు.","Profit per bore, Activity and Dues need Dashboard.gs “Dashboard 3” – paste it and deploy a new version.":"ప్రతి బోరు లాభం, కార్యకలాపాలు, బాకీలకు Dashboard.gs “Dashboard 3” పేస్ట్ చేసి కొత్త వెర్షన్ డిప్లాయ్ చేయండి.","Tap a column heading to chart it.":"గ్రాఫ్ కోసం కాలమ్ పేరు నొక్కండి.","Pick dates – From / To":"తేదీలు ఎంచుకోండి – నుండి / వరకు","Salaries ₹":"జీతాలు ₹","Profit ₹":"లాభం ₹","Company":"కంపెనీ","bores":"బోర్లు","Version":"వెర్షన్"};
 function T(s){return LANG==='te'&&TE[s]?TE[s]:s;}
 function $(i){return document.getElementById(i);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -162,15 +162,27 @@ function table(head,L){return '<div class="tw"><table><tr>'+head.map(function(h)
 function bhead(t){return '<div class="bhead"><h2>'+esc(t)+'</h2></div><button class="btn alt bkb" type="button" data-home="1">'+esc(T('← Back to reports'))+'</button>';}
 
 /* ================= data sets (each row: d = date, v = dimensions, m = measures) ================= */
-function tab(k){var t=D&&D.facts&&D.facts[k];if(!t||!t.h)return [];return (t.r||[]).map(function(r){var o={};t.h.forEach(function(h,i){o[h]=r[i];});return o;});}
-function ymd(t){t=String(t||'').trim();var m=t.match(/^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?/);if(m)return m[1]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+(m[3]||1)).slice(-2);return '';}
+var ERR=[];function tab(k){try{return tab0(k);}catch(e){ERR.push(k+': '+e.message);return [];}}
+function tab0(k){var t=D&&D.facts&&D.facts[k];if(!t||!t.h)return [];return (t.r||[]).map(function(r){var o={};t.h.forEach(function(h,i){o[h]=r[i];});return o;});}
+var MI={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+function p2(n){return ('0'+n).slice(-2);}
+function ymd(t){t=String(t==null?'':t).trim();if(!t)return '';var m;
+  if((m=t.match(/^(\d{4})[-\/.](\d{1,2})(?:[-\/.](\d{1,2}))?/)))return +m[2]>=1&&+m[2]<=12?m[1]+'-'+p2(m[2])+'-'+p2(m[3]||1):'';
+  if((m=t.match(/^(\d{1,2})[-\/ .]([A-Za-z]{3})[A-Za-z]*[-\/ .,]+(\d{2,4})/))&&MI[m[2].toLowerCase()])return (m[3].length===2?'20'+m[3]:m[3])+'-'+p2(MI[m[2].toLowerCase()])+'-'+p2(m[1]);
+  if((m=t.match(/(?:^|\s)([A-Za-z]{3})[A-Za-z]*[-\/ .,]+(?:(\d{1,2})[,\s]+)?(\d{4})/))&&MI[m[1].toLowerCase()])return m[3]+'-'+p2(MI[m[1].toLowerCase()])+'-'+p2(m[2]||1);
+  if((m=t.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/))){var a=+m[1],b=+m[2],y=m[3].length===2?'20'+m[3]:m[3];
+    var dd=a>12?a:b>12?b:a,mm=a>12?b:b>12?a:b; /* India: day first unless the first number cannot be a day-of-month pair */
+    return mm>=1&&mm<=12?y+'-'+p2(mm)+'-'+p2(dd):'';}
+  var x=new Date(t);return isNaN(x)?'':x.getFullYear()+'-'+p2(x.getMonth()+1)+'-'+p2(x.getDate());}
+function monD(r){var v=ymd(r['Month']);return v?v.slice(0,7)+'-01':r['Date'];}
 function nm(s){s=String(s==null?'':s).replace(/\s+/g,' ').trim();return s||'—';}
 function size(s){s=String(s||'');return /10/.test(s)?'10 inch':/7/.test(s)?'7 inch':(s.trim()||'—');}
 function tankOf(s){s=String(s||'');return /rig/i.test(s)?'Rig truck':/sup/i.test(s)?'Support truck':/stor/i.test(s)?'Storage tank':nm(s);}
 function list(s){var a=String(s||'').split(/\s*[,+&\/]\s*/).map(function(x){return x.trim();}).filter(Boolean);return a.length?a:['—'];}
 function R(d,v,m,lab){return {d:ymd(d),v:v,m:m,lab:lab};}
 function isIn(r){return /in|received/i.test(r['Direction']||'');}
-function build(){var F=D&&D.facts,X={};
+function build(){try{return build0();}catch(e){ERR.push(String(e&&e.message||e));var X={};['bill','drill','dsl','cas','ven','staff','pl','margin','perf','vpay','exp','act'].forEach(function(k){X[k]={icon:'⚠',t:k,rows:[],dims:[],ms:[{k:'n',h:'Count'}],tiles:[],sum:function(){return '';}};});return X;}}
+function build0(){ERR=[];var F=D&&D.facts,X={};
   var bill=[],drill=[],dsl=[],cas=[],ven=[],staff=[],pl=[];
   if(F){
     tab('b').forEach(function(b){var c=b['Customer Name']||String(b['Customer']||'').split(' - ')[0];var cb=b['Casing By']||'';
@@ -191,7 +203,7 @@ function build(){var F=D&&D.facts,X={};
       cas.push(R(c['Date'],{'Pipe size':size(c['Pipe Size']),'Loaded from':cu?'Customer':nm(c['Loaded From']),'Vendor':cu?'—':nm(c['Vendor'])},{n:1,pipes:num(c['Pipes']),ft:ft,coft:cu?0:ft,amt:num(c['Amount'])}));});
     tab('vb').forEach(function(r){ven.push(R(r['Date'],{'Vendor':nm(r['Vendor Name']),'Supplies':nm(r['Supplies']),'Item':nm(r['Item'])},{billed:num(r['Amount']),qty:num(r['Qty'])}));pl.push(R(r['Date'],{},{vbill:num(r['Amount'])}));});
     tab('vp').forEach(function(r){var st=/settle/i.test(r['Mode']||'');ven.push(R(r['Date'],{'Vendor':nm(r['Vendor Name']),'Supplies':nm(r['Supplies']),'Mode':nm(r['Mode']||'Cash')},st?{setl:num(r['Amount'])}:{paid:num(r['Amount'])}));});
-    tab('s').forEach(function(r){var d=r['Month']?String(r['Month']).slice(0,7)+'-01':r['Date'];staff.push(R(d,{'Employee':nm(r['Employee Name']),'Work':nm(r['Work'])},{earned:num(r['Earned']),fcut:num(r['Future Cut']),days:num(r['Days'])}));pl.push(R(d,{},{sal:num(r['Earned'])}));});
+    tab('s').forEach(function(r){var d=monD(r);staff.push(R(d,{'Employee':nm(r['Employee Name']),'Work':nm(r['Work'])},{earned:num(r['Earned']),fcut:num(r['Future Cut']),days:num(r['Days'])}));pl.push(R(d,{},{sal:num(r['Earned'])}));});
     tab('e').forEach(function(r){var a=num(r['Amount'])*(isIn(r)?-1:1),pu=String(r['Purpose']||''),m={};
       if(/^(salary|advance)$/i.test(pu))m.spaid=a;else if(/cut|loan/i.test(pu))m.cutg=a;else{m.other=a;pl.push(R(r['Date'],{},{other:a}));}
       staff.push(R(r['Date'],{'Employee':nm(r['Employee Name']),'Purpose':nm(pu)},m));});
@@ -207,7 +219,7 @@ function build(){var F=D&&D.facts,X={};
       {bores:1,pass:fail?0:1,ft:num(l['Drilling Depth ft']),dsl:num(l['Rig Truck Diesel Used L'])+num(l['Support Truck Diesel Used L'])+num(l['Storage Tank Diesel Used L']),comp:num(l['Compressor Hours'])}));});
     var EX=function(d,ty,cat,to,a){var x=R(d,{'Type':ty,'Category':cat,'Paid to':to},{amt:a,n:1});x.lab=dmy(x.d)+' · '+T(ty)+' · '+cat+(to!=='—'?' · '+to:'');exp.push(x);};
     tab('vb').forEach(function(r){EX(r['Date'],'Vendor purchase',nm(r['Supplies']),nm(r['Vendor Name']),num(r['Amount']));});
-    tab('s').forEach(function(r){EX(r['Month']?String(r['Month']).slice(0,7)+'-01':r['Date'],'Salaries',nm(r['Work']),nm(r['Employee Name']),num(r['Earned']));});
+    tab('s').forEach(function(r){EX(monD(r),'Salaries',nm(r['Work']),nm(r['Employee Name']),num(r['Earned']));});
     tab('e').forEach(function(r){var pu=String(r['Purpose']||'');if(/^(salary|advance)$/i.test(pu)||/cut|loan/i.test(pu))return;EX(r['Date'],'Employee spend',nm(pu),nm(r['Employee Name']),num(r['Amount'])*(isIn(r)?-1:1));});
     tab('o').forEach(function(r){EX(r['Date'],'Office',nm(r['Category']),'—',num(r['Amount']));});
     tab('vp').forEach(function(r){var st=/settle/i.test(r['Mode']||''),x=R(r['Date'],{'Vendor':nm(r['Vendor Name']),'Supplies':nm(r['Supplies']),'Mode':nm(r['Mode']||'Cash')},st?{n:1,setl:num(r['Amount'])}:{n:1,paid:num(r['Amount'])});
@@ -228,7 +240,7 @@ function build(){var F=D&&D.facts,X={};
     var kRate=function(kd){return kr[kd][1]?kr[kd][0]/kr[kd][1]:(totFt?vk[kd]/totFt:0);};
     var tRate=function(id,kd){id=String(id||'').trim();return id&&tr[id]!=null?tr[id]:kRate(kd);};
     var oh={},addO=function(d,a){var m=ymd(d).slice(0,7);if(m)oh[m]=(oh[m]||0)+a;};
-    tab('s').forEach(function(r){addO(r['Month']?String(r['Month']).slice(0,7)+'-01':r['Date'],num(r['Earned']));});
+    tab('s').forEach(function(r){addO(monD(r),num(r['Earned']));});
     tab('e').forEach(function(r){var pu=String(r['Purpose']||'');if(/^(salary|advance)$/i.test(pu)||/cut|loan/i.test(pu))return;addO(r['Date'],num(r['Amount'])*(isIn(r)?-1:1));});
     tab('o').forEach(function(r){addO(r['Date'],num(r['Amount']));});
     tab('vb').forEach(function(r){if(!isMat((r['Supplies']||'')+' '+(r['Item']||'')))addO(r['Date'],num(r['Amount']));});
@@ -361,7 +373,9 @@ function renderRep(){var C=calc(DSK),ds=C.ds,u=C.u;C.mx={};C.ms.forEach(function
   var mm={};ds.ms.forEach(function(m){mm[m.k]=m;});
   $('rTiles').innerHTML=ds.tiles.map(function(k){var m=mm[k],v=val(m,C.tot),c=cls(m,v);return '<div class="rt'+(c==='neg'?' red':c==='pos'?' grn':'')+'"><b>'+fmt(m,v)+'</b><span>'+esc(T(m.h))+'</span></div>';}).join('');
   if(!ds.rows.length&&!(D&&D.facts)){$('rTab').innerHTML='<div class="empty">'+esc(T(D?'Update the Google script (Dashboard.gs) to see this report.':'Nothing yet – tap Refresh.'))+'</div>';}
-  else if(!C.keys.length)$('rTab').innerHTML='<div class="empty">'+esc(T('Nothing in this period.'))+'</div>';
+  else if(!C.keys.length){var nd=ds.rows.filter(function(x){return !x.d;}).length;
+    $('rTab').innerHTML='<div class="empty">'+(ds.rows.length?esc(T('Nothing in this period.'))+'<br>'+ds.rows.length+' '+esc(T('entries in the Google Sheet for this report.'))+(nd?' '+nd+' '+esc(T('have no readable date.')):'')+'<br><button class="btn alt sm" type="button" id="rAllT">'+esc(T('All time'))+'</button>'+(Object.keys(u.f).some(function(k){return u.f[k];})||u.q?' <button class="btn alt sm" type="button" id="rClr">'+esc(T('↺ Reset filters'))+'</button>':'')
+      :esc(T('No entries yet in the Google Sheet for this report.')))+'</div>';}
   else $('rTab').innerHTML=chart(C)+'<table class="rtab"><tr><th data-sk="">'+esc(gname(ds,u.g))+'</th>'+C.ms.map(function(m){return '<th data-sk="'+m.k+'" class="'+(u.sk===m.k?'s'+(u.sd===1?' up':''):'')+'">'+esc(T(m.h))+'</th>';}).join('')+'</tr>'
     +C.keys.map(function(key){var o=C.G[key];return '<tr'+(u.g==='Each'?'':' data-k="'+esc(o.label)+'"')+'><td>'+(u.g==='Each'?'<small>':'<b>')+esc(glabel(u.g,o.label))+(u.g==='Each'?'</small>':'</b>')+'</td>'+C.ms.map(function(m){var v=val(m,o.s);return '<td class="'+cls(m,v)+'">'+fmt(m,v)+(m.bar&&C.mx[m.k]?'<div class="bar" style="width:'+Math.max(2,Math.round(Math.abs(v)/C.mx[m.k]*100))+'%"></div>':'')+'</td>';}).join('')+'</tr>';}).join('')
     +'<tr class="tot"><td>'+esc(T('Total'))+' ('+C.keys.length+')</td>'+C.ms.map(function(m){var v=val(m,C.tot);return '<td class="'+cls(m,v)+'">'+(m.only?'':fmt(m,v))+'</td>';}).join('')+'</tr></table>';
@@ -403,7 +417,9 @@ function home(){var fl=D&&D.counts;
     return '<button class="rbtn" type="button" data-ds="'+k+'"><i>'+ds.icon+'</i><b>'+esc(T(ds.t))+'</b><small>'+(ds.rows.length?esc(T('This year'))+': '+esc(ds.sum(s)):'—')+'</small></button>';}).join('')
     +'<button class="rbtn" type="button" data-go="dues"><i>💰</i><b>'+esc(T('💰 Dues').replace('💰 ',''))+'</b><small>'+(D&&D.dues?rs(D.dues.customers):'—')+'</small></button>'
     +'<button class="rbtn" type="button" data-go="over"><i>📋</i><b>'+esc(T('📋 Overview').replace('📋 ',''))+'</b><small>'+esc(T('Bits & hammers'))+' · '+esc(T('By diameter'))+'</small></button>';
-  $('hNote').textContent=D&&!D.facts?T('Some reports need the new Dashboard.gs in the Google script – see Deploy-Now step 1.'):'';}
+  var nt=[];if(D&&!D.facts)nt.push(T('Some reports need the new Dashboard.gs in the Google script – see Deploy-Now step 1.'));
+  else if(D&&D.facts&&!D.facts.act)nt.push(T('Profit per bore, Activity and Dues need Dashboard.gs “Dashboard 3” – paste it and deploy a new version.'));
+  if(ERR.length)nt.push('⚠ '+ERR.join(' · '));$('hNote').textContent=nt.join(' ');$('hNote').style.color=nt.length?'#B3261E':'';}
 function render(){['home','flags','over','dues','rep','set'].forEach(function(v){$('view-'+v).classList.toggle('hidden',v!==VIEW);});
   document.querySelectorAll('#secrow button').forEach(function(b){var v=b.getAttribute('data-v');b.classList.toggle('on',v===VIEW&&VIEW!=='rep'||(VIEW==='rep'&&(DSK==='act'?v==='act':v==='home')));});
   if(D)$('upd').textContent=T('Updated')+' '+(D.updated||'')+(D._offline?' · '+T('Saved copy – offline'):'');
@@ -445,7 +461,7 @@ $('fQ').addEventListener('input',function(){ui(DSK).q=this.value;renderRep();});
 $('fReset').addEventListener('click',function(){var u=ui(DSK);u.f={};u.q='';$('fQ').value='';renderRep();});
 $('fChips').addEventListener('click',function(e){var c=e.target.closest('[data-fx]');if(!c)return;var u=ui(DSK),k=c.getAttribute('data-fx');if(k==='__q'){u.q='';$('fQ').value='';}else delete u.f[k];renderRep();});
 $('gSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var u=ui(DSK);u.g=b.getAttribute('data-g');u.sk='';renderRep();});
-$('rTab').addEventListener('click',function(e){var h=e.target.closest('th[data-sk]');var u=ui(DSK);
+$('rTab').addEventListener('click',function(e){var u=ui(DSK);if(e.target.id==='rAllT'){u.p='a';renderRep();return;}if(e.target.id==='rClr'){u.f={};u.q='';renderRep();return;}var h=e.target.closest('th[data-sk]');
   if(h){var k=h.getAttribute('data-sk');if(!k){u.sk='';}else if(u.sk===k)u.sd=-(u.sd||-1);else{u.sk=k;u.sd=-1;}renderRep();return;}
   var r=e.target.closest('tr[data-k]');if(r)drill(r.getAttribute('data-k'));});
 $('rCols').addEventListener('click',function(){var u=ui(DSK);u.all=!u.all;renderRep();});
@@ -524,19 +540,34 @@ async function loadAct(){var c=cfg(),el=$('mbAct');if(!c.url){el.textContent=L('
   catch(e){el.textContent=String((e&&e.message)||e);}}
 /* ---- automatic download from the Google Sheet (other phones' work) ---- */
 var last=0;
-function autoDown(){if(C.noAuto||!$(C.down))return;var c=cfg();if(!c.url||!c.key||navigator.onLine===false)return;if(Date.now()-last<120000)return;last=Date.now();
-  /* the first question ("bring back …?") is answered OK; any later question (e.g. "replace this phone's copy?") is answered Cancel = keep this phone's copy */
-  var oc=window.confirm,n=0,done=function(){window.confirm=oc;};window.confirm=function(){n++;if(n===1)return true;done();return false;};
-  try{$(C.down).click();}catch(e){done();}setTimeout(done,15000);}
+function pend(){try{return window.MBPEND?(+window.MBPEND()||0):0;}catch(e){return 0;}}
+function sendNow(){if(navigator.onLine===false)return;try{if(window.MBSEND)window.MBSEND();}catch(e){}}
+function autoDown(gap){var c=cfg();if(!c.url||!c.key||navigator.onLine===false)return;if(Date.now()-last<(gap||120000))return;
+  if(window.MBPULL){last=Date.now();try{window.MBPULL();}catch(e){}return;}
+  if(C.noAuto||!$(C.down))return;last=Date.now();
+  /* only the download's own questions are answered, silently: "bring back …?" = OK; "already on this phone – replace?" = Cancel
+     (keep this phone's copy – it was already uploaded). Every other question is asked as usual. */
+  var oc=window.confirm,ask=function(m){var s=String(m||'');if(/bring back|from the google sheet/i.test(s))return true;
+      if(/already on this phone|keep the phone|keep this phone|replace them with the file|update them with the file/i.test(s))return !!C.replaceDup&&pend()===0;return oc.call(window,m);},
+    done=function(){if(window.confirm===ask)window.confirm=oc;};
+  window.confirm=ask;try{$(C.down).click();}catch(e){done();}setTimeout(done,20000);}
+/* upload what is waiting, then bring in other phones' work */
+function syncNow(gap){sendNow();setTimeout(function(){autoDown(gap);},800);}
+window.MBSYNC=syncNow;
 /* ---- ↺ Reset filters (for screens that did not have one) ---- */
 function resets(){(C.resets||[]).forEach(function(ids){var els=ids.map($).filter(Boolean);if(!els.length||$('mbR_'+ids[0]))return;
   var last=els[els.length-1],host=last.closest('.f')||last.parentNode,b=document.createElement('button');b.type='button';b.id='mbR_'+ids[0];b.className='btn alt sm';b.style.marginBlock='4px 8px';
   b.textContent='↺ '+L('Reset filters','ఫిల్టర్లు రీసెట్');host.parentNode.insertBefore(b,host.nextSibling);
   b.addEventListener('click',function(){els.forEach(function(e){if(e.tagName==='SELECT')e.selectedIndex=0;else e.value='';e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));});});});}
-function boot(){applyFS();bar();resets();setTimeout(autoDown,4000);}
+function boot(){applyFS();bar();resets();setTimeout(function(){syncNow();},4000);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
-window.addEventListener('online',function(){setTimeout(autoDown,1500);});
-document.addEventListener('visibilitychange',function(){if(!document.hidden)autoDown();});
+window.addEventListener('online',function(){setTimeout(function(){syncNow(1);},1500);});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)syncNow(30000);});
+/* every tab / section / report change: upload at once and bring other phones' work (download at most every 20 s) */
+document.addEventListener('click',function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest('nav button,#secrow button,#tabrow button,.tabrow button,.secrow button,[data-tab],[data-sec],#hRep button');
+  if(b)setTimeout(function(){syncNow(20000);},300);},true);
+/* while the app is open: retry waiting uploads every minute, download every 3 minutes */
+setInterval(function(){if(document.hidden)return;if(pend())sendNow();autoDown(180000);},60000);
 new MutationObserver(function(){bar();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
