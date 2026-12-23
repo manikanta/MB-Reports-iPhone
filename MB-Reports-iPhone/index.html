@@ -4,42 +4,106 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#00695C">
-<title>MB Reports</title>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 
+<title>MB Reports</title>
 <style>
-:root{--g:#00695C;--bg:#F4F6F5;--card:#fff;--tx:#1a1a1a;--mu:#5f6b66;--bd:#d6dfdb;--bad:#B3261E;--y:#FFFDF2}
-@media (prefers-color-scheme:dark){:root{--bg:#121614;--card:#1d2321;--tx:#eef2f0;--mu:#a7b3ae;--bd:#34403b;--bad:#EF7A6D;--y:#232a27}}
+:root{--g:#00695C;--gl:#E6F2EF;--bg:#F4F6F5;--card:#fff;--tx:#1a1a1a;--mu:#5f6b66;--bd:#d6dfdb;--bad:#B3261E;--ok:#2E7D32;--y:#FFFDF2}
+@media (prefers-color-scheme:dark){:root{--gl:#22302b;--bg:#121614;--card:#1d2321;--tx:#eef2f0;--mu:#a7b3ae;--bd:#34403b;--bad:#EF7A6D;--y:#232a27}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-size:16px}
-header{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 12px 8px}
+header{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 12px 6px}
 .hrow{display:flex;align-items:center;gap:8px}.hrow h1{font-size:19px;margin:0;flex:1}
 .hb{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:7px 10px;font-size:15px}
-#tabrow{display:flex;gap:6px;margin-top:8px;overflow-x:auto}#tabrow button{flex:1 0 auto;background:transparent;color:#fff;border:0;border-bottom:3px solid transparent;padding:8px 6px;font-size:15px}
-#tabrow button.on{border-bottom-color:#fff;font-weight:700}
+.secrow{display:flex;gap:4px;margin-top:8px;overflow-x:auto}
+.secrow button{flex:1 0 auto;background:transparent;color:#fff;border:0;border-bottom:3px solid transparent;padding:8px 6px;font-size:15px;font-family:inherit}
+.secrow button.on{border-bottom-color:#fff;font-weight:700}
 main{padding:12px;max-width:820px;margin:auto}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:12px}
 .card h2{font-size:17px;margin:0 0 8px;color:var(--g)}
 .line{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--bd)}.line b{text-align:end}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.tile{border:1px solid var(--bd);border-radius:12px;padding:10px}.tile b{display:block;font-size:19px}.tile span{font-size:13px;color:var(--mu)}
+.tile{border:1px solid var(--bd);border-radius:12px;padding:10px;background:var(--card)}.tile b{display:block;font-size:19px}.tile span{font-size:13px;color:var(--mu)}
 .flag{border-inline-start:6px solid #2E7D32;padding:8px 10px;margin:6px 0;border-radius:8px;background:var(--y)}
 .flag.r{border-color:#B3261E}.flag.o{border-color:#B26A00}.flag.y{border-color:#C9A400}.flag small{display:block;color:var(--mu)}
 table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px;border-bottom:1px solid var(--bd);text-align:end;white-space:nowrap}th:first-child,td:first-child{text-align:start}
 th{background:var(--g);color:#fff;position:sticky;top:0}.tw{overflow-x:auto}
-.btn{background:var(--g);color:#fff;border:0;border-radius:10px;padding:12px;font-size:16px;width:100%;margin-top:6px}.btn.alt{background:var(--card);color:var(--g);border:1px solid var(--g)}
-input,select{width:100%;padding:12px;font-size:17px;border:1px solid var(--bd);border-radius:10px;background:var(--y);color:var(--tx)}
-label{font-size:14px;color:var(--mu)}.f{margin-bottom:10px}.hint{font-size:13px;color:var(--mu)}.hidden{display:none!important}
-.due{color:var(--bad)}.clr{color:#2E7D32}
+.btn{background:var(--g);color:#fff;border:0;border-radius:12px;padding:12px;font-size:16px;font-weight:700;width:100%;margin-top:6px;font-family:inherit}.btn.alt{background:var(--card);color:var(--g);border:2px solid var(--g)}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:8px;width:auto;margin:0}
+input,select{width:100%;padding:12px;font-size:17px;border:1px solid var(--bd);border-radius:10px;background:var(--y);color:var(--tx);font-family:inherit}
+label{display:block;font-size:13px;color:var(--mu);margin-bottom:4px}.f{margin-bottom:10px}.hint{font-size:13px;color:var(--mu)}.hidden{display:none!important}
+.due{color:var(--bad)}.clr{color:var(--ok)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* 2.0 layout – same look as Bore Log / Vendors / Employees */
+.bhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-block-end:10px}.bhead h2{margin:0;font-size:20px;color:var(--g)}
+.bhead span{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.bhead .btn{width:auto;padding:9px 12px;margin:0;font-size:14px}
+.bkb{width:100%;margin-block-end:10px;padding:10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto;padding:10px 8px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font-size:14px;font-family:inherit}
+.seg button.on{background:var(--g);color:#fff;border-color:var(--g)}
+details.fold{margin-block:10px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 10px}
+details.fold summary{font-size:16px;font-weight:700;color:var(--g);cursor:pointer}
+details.fold summary small{font-size:12px;font-weight:400;color:var(--mu)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-block:6px}
+.chip{font-size:13px;font-weight:700;color:#B26A00;background:var(--y);border:1px solid #E0C26A;border-radius:14px;padding:4px 10px}
+.chip b{margin-inline-start:6px;color:var(--bad)}
+.sub{font-weight:700;margin-block:10px 4px;font-size:14px;color:var(--mu)}
+.rtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-block:10px}
+.rt{background:var(--gl);border-radius:10px;padding:8px 4px;text-align:center;min-width:0;overflow:hidden}
+.rt b{display:block;font-size:clamp(14px,4.3vw,19px);color:var(--g);white-space:nowrap}
+.rt span{font-size:11px;color:var(--mu)}.rt.red b{color:var(--bad)}.rt.grn b{color:var(--ok)}
+@media (prefers-color-scheme:dark){.rt b,.bhead h2,.card h2,details.fold summary{color:#8FD1BC}.btn.alt{color:#8FD1BC;border-color:#8FD1BC}}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;background:var(--card);border:1px solid var(--bd);border-inline-start:5px solid var(--g);border-radius:12px;padding:10px;font-family:inherit;color:var(--tx);min-width:0}
+.rbtn i{font-style:normal;font-size:24px}.rbtn b{font-size:15px}.rbtn small{font-size:12px;color:var(--mu);overflow-wrap:anywhere}
+.rtab td:first-child,.rtab th:first-child{position:sticky;inset-inline-start:0;background:var(--card);z-index:1;white-space:normal;min-width:110px;max-width:170px}
+.rtab th:first-child{background:var(--g)}
+.rtab tr[data-k]{cursor:pointer}.rtab tr[data-k]:active td{background:var(--gl)}
+.rtab th{cursor:pointer}.rtab th.s::after{content:" ▾"}.rtab th.s.up::after{content:" ▴"}
+.rtab tr.tot td{font-weight:800;border-top:2px solid var(--g);background:var(--gl)}
+.rtab td.neg{color:var(--bad)}.rtab td.pos{color:var(--ok)}
+.chart{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 10px;margin-block:10px;color:var(--tx)}
+.chh{font-size:14px;font-weight:700;color:var(--g);margin-bottom:4px}.chh small{font-weight:400;color:var(--mu)}
+.hb2{display:grid;grid-template-columns:minmax(80px,38%) 1fr;gap:6px;align-items:center;font-size:12px;margin-block:3px}.hb2 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb2 div{display:flex;align-items:center;gap:4px;min-width:0}.hb2 i{display:block;height:12px;border-radius:3px}.hb2 b{font-size:11px;white-space:nowrap}
+.bar{height:4px;background:#00897B;border-radius:2px;margin-top:2px;margin-inline-start:auto}
+@media print{.chart{break-inside:avoid}}
+.empty{padding:14px;text-align:center;color:var(--mu)}
+.flagsum{display:flex;gap:8px;margin-block:0 12px}.flagsum button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--card);font-size:18px;font-weight:800;color:var(--tx);font-family:inherit}
+@media print{header,.bhead span,.bkb,details.fold,#pSeg,#pCus,.noprint,#upd,#btnLoad{display:none!important}body{background:#fff}main{max-width:none}.rtab td:first-child,.rtab th:first-child{position:static}}
 </style>
 </head>
 <body>
 <header><div class="hrow"><h1 data-t="Manikanta Borewells – Reports">Manikanta Borewells – Reports</h1><button class="hb" id="btnLang" type="button">తెలుగు</button><button class="hb" id="btnSet" type="button">⚙</button></div>
-<div id="tabrow"><button data-tab="flags" class="on" type="button" data-t="🚩 Flags">🚩 Flags</button><button data-tab="over" type="button" data-t="📊 Overview">📊 Overview</button><button data-tab="months" type="button" data-t="📅 Months">📅 Months</button><button data-tab="dues" type="button" data-t="💰 Dues">💰 Dues</button><button data-tab="drill" type="button" data-t="👷 Drillers">👷 Drillers</button></div></header>
+<div class="secrow" id="secrow"><button data-v="home" class="on" type="button" data-t="📊 Reports">📊 Reports</button><button data-v="flags" type="button" data-t="🚩 Flags">🚩 Flags</button><button data-v="dues" type="button" data-t="💰 Dues">💰 Dues</button><button data-v="act" type="button" data-t="📜 Activity">📜 Activity</button><button data-v="over" type="button" data-t="📋 Overview">📋 Overview</button></div></header>
 <main>
 <div class="hint" id="upd" style="margin-bottom:8px"></div>
-<button class="btn alt" id="btnLoad" type="button" style="margin:0 0 12px" data-t="⟳ Refresh from Google Sheet">⟳ Refresh from Google Sheet</button>
-<div id="view-flags"></div><div id="view-over" class="hidden"></div><div id="view-months" class="hidden"></div><div id="view-dues" class="hidden"></div><div id="view-drill" class="hidden"></div>
+<div id="view-home">
+  <button class="btn alt" id="btnLoad" type="button" style="margin:0 0 12px" data-t="⟳ Refresh from Google Sheet">⟳ Refresh from Google Sheet</button>
+  <div class="flagsum" id="hFlags"></div>
+  <div id="hChart"></div>
+  <div class="sub" data-t="Choose a report">Choose a report</div>
+  <div class="rgrid" id="hGrid"></div>
+  <div class="hint" id="hNote" style="margin-top:10px"></div>
+</div>
+<div id="view-flags" class="hidden"></div><div id="view-over" class="hidden"></div><div id="view-dues" class="hidden"></div>
+<div id="view-rep" class="hidden">
+  <div class="bhead"><h2 id="rTitle"></h2><span><button class="btn alt" id="rCsv" type="button">⤓ CSV</button><button class="btn" id="rPrint" type="button">🖨 PDF</button></span></div>
+  <button class="btn alt bkb" id="rBack" type="button" data-t="← Back to reports">← Back to reports</button>
+  <div class="seg" id="pSeg"></div>
+  <div class="row" id="pCus" style="margin-top:8px"><div><label data-t="Pick dates – From / To">Pick dates – From / To</label><input type="date" id="pFrom"></div><div><label data-t="To">To</label><input type="date" id="pTo"></div></div>
+  <div class="hint" id="pTxt" style="margin-top:6px"></div>
+  <details class="fold" id="fFold"><summary><span data-t="🔍 Filters">🔍 Filters</span> <small id="fCnt"></small></summary><div id="fBox" style="margin-top:8px"></div>
+    <div class="f"><label data-t="Search in the list">Search in the list</label><input id="fQ" autocomplete="off"></div>
+    <button class="btn alt" id="fReset" type="button" data-t="↺ Reset filters">↺ Reset filters</button></details>
+  <div class="chips" id="fChips"></div>
+  <div class="sub" data-t="Group by">Group by</div>
+  <div class="seg" id="gSeg"></div>
+  <div class="rtiles" id="rTiles"></div>
+  <div class="card" style="padding:6px"><div class="tw" id="rTab"></div></div>
+  <div class="hint noprint" id="rHint"></div>
+  <button class="btn alt noprint" id="rCols" type="button"></button>
+</div>
 <div id="view-set" class="hidden">
   <section class="card"><h2 data-t="Google Sheet link">Google Sheet link</h2>
     <div class="f"><label data-t="Email link (same Google script link as the other apps)">Email link (same Google script link as the other apps)</label><input id="sUrl" autocomplete="off"></div>
@@ -48,58 +112,354 @@ label{font-size:14px;color:var(--mu)}.f{margin-bottom:10px}.hint{font-size:13px;
     <button class="btn alt" id="btnXls" type="button" data-t="⤓ Download Master Excel">⤓ Download Master Excel</button>
     <button class="btn alt" id="btnSheet" type="button" data-t="Open the Google Sheet">Open the Google Sheet</button>
     <div class="hint" data-t="This app only reads. Change rates, lists and alert limits in the “Settings” tab of the Google Sheet.">This app only reads. Change rates, lists and alert limits in the “Settings” tab of the Google Sheet.</div>
+    <div class="hint" id="sVer"></div>
   </section>
 </div>
 </main>
 <script>
 (function(){'use strict';
-var SKEY='mb_rep_settings',DKEY='mb_rep_data',LKEY='mb_rep_lang';
+var APPV='2.1';
+var SKEY='mb_rep_settings',DKEY='mb_rep_data',LKEY='mb_rep_lang',UKEY='mb_rep_ui';
 var DEF={mailUrl:'https://script.google.com/macros/s/AKfycbzPbLxHSnNRd4hTyZ98Xjr0BYrgDhpABCywbIvF5fcPChPRHxSz9MOXS4IZVarpleXP/exec',mailKey:''};
 var S=JSON.parse(localStorage.getItem(SKEY)||'{}');Object.keys(DEF).forEach(function(k){if(!S[k]&&DEF[k])S[k]=DEF[k];});
-var D=JSON.parse(localStorage.getItem(DKEY)||'null'),LANG=localStorage.getItem(LKEY)||'en',VIEW='flags';
-var TE={"Manikanta Borewells – Reports":"మణికంఠ బోర్‌వెల్స్ – రిపోర్టులు","🚩 Flags":"🚩 హెచ్చరికలు","📊 Overview":"📊 సారాంశం","📅 Months":"📅 నెలలు","💰 Dues":"💰 బాకీలు","👷 Drillers":"👷 డ్రిల్లర్లు",
+var D=null;try{D=JSON.parse(localStorage.getItem(DKEY)||'null');}catch(e){D=null;}
+var LANG=localStorage.getItem(LKEY)||'en',VIEW='home',DSK='bill';
+var UI={};try{UI=JSON.parse(localStorage.getItem(UKEY)||'{}')||{};}catch(e){UI={};}
+var TE={"Manikanta Borewells – Reports":"మణికంఠ బోర్‌వెల్స్ – రిపోర్టులు","🚩 Flags":"🚩 హెచ్చరికలు","📋 Overview":"📋 సారాంశం","📊 Reports":"📊 రిపోర్టులు","💰 Dues":"💰 బాకీలు",
 "⟳ Refresh from Google Sheet":"⟳ గూగుల్ షీట్ నుండి తాజాగా","Google Sheet link":"గూగుల్ షీట్ లింక్","Email link (same Google script link as the other apps)":"ఈమెయిల్ లింక్ (ఇతర యాప్‌ల లింకే)","Email key (same as the other apps)":"ఈమెయిల్ కీ (ఇతర యాప్‌ల కీయే)",
 "Save settings":"సెట్టింగ్స్ సేవ్","⤓ Download Master Excel":"⤓ మాస్టర్ Excel డౌన్‌లోడ్","Open the Google Sheet":"గూగుల్ షీట్ తెరువు",
 "This app only reads. Change rates, lists and alert limits in the “Settings” tab of the Google Sheet.":"ఈ యాప్ చదవడం మాత్రమే. రేట్లు, జాబితాలు, హెచ్చరిక పరిమితులు గూగుల్ షీట్ “Settings” ట్యాబ్‌లో మార్చండి.",
 "Updated":"అప్‌డేట్","Saved copy – offline":"సేవ్ చేసిన కాపీ – ఆఫ్‌లైన్","Downloading…":"డౌన్‌లోడ్ అవుతోంది…","Not loaded:":"రాలేదు:","Add the email link and key in ⚙ first.":"ముందుగా ⚙లో లింక్, కీ ఇవ్వండి.",
-"Operations":"పని","Finance":"డబ్బు","Inventory":"స్టాక్","Maintenance":"నిర్వహణ","Month":"నెల","Bores":"బోర్లు","Footage":"అడుగులు","Billed ₹":"బిల్లు ₹","Received ₹":"వచ్చినది ₹","Vendor bills ₹":"సరఫరాదారు బిల్లులు ₹","Salaries ₹":"జీతాలు ₹","Office ₹":"ఆఫీసు ₹","Diesel L":"డీజిల్ లీ.",
-"Customers owe us":"కస్టమర్లు ఇవ్వాల్సినది","We owe vendors":"సరఫరాదారులకు ఇవ్వాల్సినది","Customer":"కస్టమర్","Total":"మొత్తం","Driller":"డ్రిల్లర్","Casing ft":"కేసింగ్ అడుగులు","Compressor h":"కంప్రెసర్ గం.","All OK":"అన్నీ సరిగా ఉన్నాయి","Nothing yet – tap Refresh.":"ఇంకా ఏమీ లేదు – తాజాగా నొక్కండి.","Bits & hammers":"బిట్లు & హామర్లు","By diameter":"వ్యాసం వారీగా","Drilling diameter":"డ్రిల్లింగ్ వ్యాసం","Casing diameter":"కేసింగ్ వ్యాసం","Company ft":"కంపెనీ అడుగులు","Customer ft":"కస్టమర్ అడుగులు","Failed ft":"ఫెయిల్ అడుగులు","Total ft":"మొత్తం అడుగులు","Drilling ft":"డ్రిల్లింగ్ అడుగులు","Average ft":"సగటు అడుగులు","Pass":"పాస్","Fail":"ఫెయిల్","Life used":"వాడిన జీవితం"};
+"Operations":"పని","Finance":"డబ్బు","Inventory":"స్టాక్","Maintenance":"నిర్వహణ","Customers owe us":"కస్టమర్లు ఇవ్వాల్సినది","We owe vendors":"సరఫరాదారులకు ఇవ్వాల్సినది","Total":"మొత్తం","All OK":"అన్నీ సరిగా ఉన్నాయి","Nothing yet – tap Refresh.":"ఇంకా ఏమీ లేదు – తాజాగా నొక్కండి.","Bits & hammers":"బిట్లు & హామర్లు","By diameter":"వ్యాసం వారీగా",
+"Choose a report":"రిపోర్టు ఎంచుకోండి","← Back to reports":"← రిపోర్టులకు వెనుకకు","From":"నుండి","To":"వరకు","🔍 Filters":"🔍 ఫిల్టర్లు","Search in the list":"జాబితాలో వెతకండి","↺ Reset filters":"↺ ఫిల్టర్లు రీసెట్","Group by":"దేని వారీగా","All":"అన్నీ",
+"This month":"ఈ నెల","Last month":"గత నెల","This year":"ఈ సంవత్సరం","Last year":"గత సంవత్సరం","All time":"మొత్తం","Custom":"ఎంపిక","Nothing in this period.":"ఈ కాలంలో ఏమీ లేదు.",
+"Tap a row to open it (filter) – months open the month.":"వరుస నొక్కితే దానికే ఫిల్టర్ అవుతుంది – నెల నొక్కితే ఆ నెల తెరుచుకుంటుంది.","Show all columns":"అన్ని కాలమ్‌లు చూపు","Show main columns":"ముఖ్య కాలమ్‌లు మాత్రమే",
+"Update the Google script (Dashboard.gs) to see this report.":"ఈ రిపోర్టు కోసం గూగుల్ స్క్రిప్ట్ (Dashboard.gs) అప్‌డేట్ చేయండి.","Some reports need the new Dashboard.gs in the Google script – see Deploy-Now step 1.":"కొన్ని రిపోర్టులకు గూగుల్ స్క్రిప్ట్‌లో కొత్త Dashboard.gs కావాలి – Deploy-Now దశ 1 చూడండి.",
+"Bores & billing":"బోర్లు & బిల్లులు","Drilling (bore logs)":"డ్రిల్లింగ్ (బోర్ లాగ్)","Diesel":"డీజిల్","Casing pipes":"కేసింగ్ పైపులు","Vendors":"సరఫరాదారులు","Employees & office":"ఉద్యోగులు & ఆఫీసు","Profit by month":"నెలవారీ లాభం",
+"Month":"నెల","Year":"సంవత్సరం","Customer":"కస్టమర్","Village":"గ్రామం","Diameter":"వ్యాసం","Casing by":"కేసింగ్ ఎవరిది","Customer type":"కస్టమర్ రకం","Result":"ఫలితం","Received as":"ఎలా వచ్చింది","Driller":"డ్రిల్లర్","Driver":"డ్రైవర్","Drilling dia":"డ్రిల్లింగ్ వ్యాసం","Casing dia":"కేసింగ్ వ్యాసం","Bit size":"బిట్ సైజు",
+"Tank":"ట్యాంక్","Paid by":"ఎవరు చెల్లించారు","Vendor":"సరఫరాదారు","Pipe size":"పైపు సైజు","Loaded from":"ఎక్కడి నుండి","Supplies":"సరఫరా రకం","Item":"వస్తువు","Mode":"విధానం","Employee":"ఉద్యోగి","Work":"పని","Purpose":"దేనికి","Office category":"ఆఫీసు ఖర్చు రకం","Leave type":"సెలవు రకం",
+"Bores":"బోర్లు","Footage":"అడుగులు","Avg ft":"సగటు అడుగులు","Casing ft":"కేసింగ్ అడుగులు","Support ft":"సపోర్ట్ అడుగులు","Labour ₹":"కూలీ ₹","Billed ₹":"బిల్లు ₹","Received ₹":"వచ్చినది ₹","Balance ₹":"బాకీ ₹","Pass":"పాస్","Fail":"ఫెయిల్","Company ft":"కంపెనీ అడుగులు","Customer ft":"కస్టమర్ అడుగులు",
+"Diesel L":"డీజిల్ లీ.","L per bore":"బోరుకు లీ.","Compressor h":"కంప్రెసర్ గం.","Hours per bore":"బోరుకు గంటలు","Rig km":"రిగ్ కి.మీ.","Fills":"నింపినవి","Filled L":"నింపిన లీ.","Used L":"వాడిన లీ.","Transport L":"ప్రయాణం లీ.","Drilling L":"డ్రిల్లింగ్ లీ.","Amount ₹":"మొత్తం ₹","₹ per L":"లీటరుకు ₹",
+"Loads":"లోడ్లు","Pipes":"పైపులు","Loaded ft":"లోడ్ అడుగులు","Used ft (company)":"వాడిన అడుగులు (కంపెనీ)","Loaded − used ft":"లోడ్ − వాడినది","Qty":"పరిమాణం","Paid ₹":"చెల్లించినది ₹","Settled ₹":"సెటిల్ ₹","Pending ₹":"బాకీ ₹",
+"Earned ₹":"సంపాదన ₹","Salary paid ₹":"జీతం ఇచ్చినది ₹","Future cut ₹":"తర్వాత కోత ₹","Cut given ₹":"కోత కోసం ఇచ్చినది ₹","Other spend ₹":"ఇతర ఖర్చు ₹","Office ₹":"ఆఫీసు ₹","Leave days":"సెలవు రోజులు","Days":"రోజులు",
+"Vendor bills ₹":"సరఫరాదారు బిల్లులు ₹","Profit per bore":"ప్రతి బోరు లాభం","Drilling per month":"నెలవారీ డ్రిల్లింగ్","Vendor payments":"సరఫరాదారు చెల్లింపులు","Expenses":"ఖర్చులు","📜 Activity":"📜 కార్యకలాపాలు","Activity log":"కార్యకలాపాల లాగ్",
+"Each bore":"ప్రతి బోరు","Each payment":"ప్రతి చెల్లింపు","Each change":"ప్రతి మార్పు","Each entry":"ప్రతి ఎంట్రీ","Diesel ₹":"డీజిల్ ₹","Casing ₹":"కేసింగ్ ₹","Bits & hammers ₹":"బిట్లు & హామర్లు ₹","Company exp. ₹":"కంపెనీ ఖర్చు ₹","Total cost ₹":"మొత్తం ఖర్చు ₹","Margin %":"మార్జిన్ %",
+"Working days":"పని రోజులు","Ft per day":"రోజుకు అడుగులు","Pass %":"పాస్ %","Diesel L / 100 ft":"100 అడుగులకు డీజిల్ లీ.","Payments":"చెల్లింపులు","Entries":"ఎంట్రీలు","Type":"రకం","Category":"వర్గం","Paid to":"ఎవరికి","App":"యాప్","Action":"చర్య","Kind":"రకం","Count":"సంఖ్య","Billed?":"బిల్ అయిందా?","Bore log?":"బోర్ లాగ్ ఉందా?",
+"not billed":"బిల్ కాలేదు","no bore log":"బోర్ లాగ్ లేదు","Salaries due":"జీతాల బాకీ","Salary due ₹":"జీతం బాకీ ₹","Cut money out ₹":"కోత బాకీ ₹","Chart":"గ్రాఫ్","Tap a column heading to chart it.":"గ్రాఫ్ కోసం కాలమ్ పేరు నొక్కండి.","Pick dates – From / To":"తేదీలు ఎంచుకోండి – నుండి / వరకు","Salaries ₹":"జీతాలు ₹","Profit ₹":"లాభం ₹","Company":"కంపెనీ","bores":"బోర్లు","Version":"వెర్షన్"};
 function T(s){return LANG==='te'&&TE[s]?TE[s]:s;}
 function $(i){return document.getElementById(i);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function inr(n){return typeof n==='number'?(Math.round(n*100)/100).toLocaleString('en-IN',{maximumFractionDigits:2}):esc(n);}
+function num(x){var n=parseFloat(String(x==null?'':x).replace(/[^0-9.\-]/g,''));return isNaN(n)?0:n;}
+function rs(n){return (n<0?'-':'')+'₹'+inr(Math.abs(Math.round(n)));}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function monTxt(k){var p=String(k).split('-');return p.length>1&&+p[1]?MN[+p[1]-1]+' '+p[0]:k;}
+function dmy(d){var p=String(d).split('-');return p.length===3?p[2]+'-'+MN[+p[1]-1]+'-'+p[0]:d;}
 function rows(L){return L.map(function(r){return '<div class="line"><span>'+esc(r[0])+'</span><b>'+inr(r[1])+'</b></div>';}).join('');}
 function card(t,h){return '<section class="card"><h2>'+esc(t)+'</h2>'+h+'</section>';}
-function table(head,L,cls){return '<div class="tw"><table><tr>'+head.map(function(h){return '<th>'+esc(T(h))+'</th>';}).join('')+'</tr>'+L.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+inr(c)+'</td>';}).join('')+'</tr>';}).join('')+'</table></div>';}
-function render(){['flags','over','months','dues','drill','set'].forEach(function(v){$('view-'+v).classList.toggle('hidden',v!==VIEW);});
-  document.querySelectorAll('#tabrow button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===VIEW);});
-  if(VIEW==='set'){$('sUrl').value=S.mailUrl||'';$('sKey').value=S.mailKey||'';return;}
+function table(head,L){return '<div class="tw"><table><tr>'+head.map(function(h){return '<th>'+esc(T(h))+'</th>';}).join('')+'</tr>'+L.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+inr(c)+'</td>';}).join('')+'</tr>';}).join('')+'</table></div>';}
+function bhead(t){return '<div class="bhead"><h2>'+esc(t)+'</h2></div><button class="btn alt bkb" type="button" data-home="1">'+esc(T('← Back to reports'))+'</button>';}
+
+/* ================= data sets (each row: d = date, v = dimensions, m = measures) ================= */
+function tab(k){var t=D&&D.facts&&D.facts[k];if(!t||!t.h)return [];return (t.r||[]).map(function(r){var o={};t.h.forEach(function(h,i){o[h]=r[i];});return o;});}
+function ymd(t){t=String(t||'').trim();var m=t.match(/^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?/);if(m)return m[1]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+(m[3]||1)).slice(-2);return '';}
+function nm(s){s=String(s==null?'':s).replace(/\s+/g,' ').trim();return s||'—';}
+function size(s){s=String(s||'');return /10/.test(s)?'10 inch':/7/.test(s)?'7 inch':(s.trim()||'—');}
+function tankOf(s){s=String(s||'');return /rig/i.test(s)?'Rig truck':/sup/i.test(s)?'Support truck':/stor/i.test(s)?'Storage tank':nm(s);}
+function list(s){var a=String(s||'').split(/\s*[,+&\/]\s*/).map(function(x){return x.trim();}).filter(Boolean);return a.length?a:['—'];}
+function R(d,v,m,lab){return {d:ymd(d),v:v,m:m,lab:lab};}
+function isIn(r){return /in|received/i.test(r['Direction']||'');}
+function build(){var F=D&&D.facts,X={};
+  var bill=[],drill=[],dsl=[],cas=[],ven=[],staff=[],pl=[];
+  if(F){
+    tab('b').forEach(function(b){var c=b['Customer Name']||String(b['Customer']||'').split(' - ')[0];var cb=b['Casing By']||'';
+      var r=R(b['Date'],{'Customer':nm(c),'Village':nm(b['Location']),'Diameter':nm(b['Diameter']),'Casing by':/fail/i.test(cb)?'Fail':nm(cb),'Customer type':nm(b['Customer Type']),'Result':/fail/i.test(cb)?'Fail':'Pass'},
+        {bores:1,ft:num(b['Depth']),cas:num(b['Total Casing Depth ft']),sup:num(b['Support Casing ft']),lab:num(b['Labour']),billed:num(b['Total Bill'])});bill.push(r);
+      pl.push(R(b['Date'],{},{billed:num(b['Total Bill']),bores:1}));});
+    tab('p').forEach(function(p){bill.push(R(p['Date'],{'Customer':nm(p['Customer Name']),'Village':nm(p['Village']),'Received as':nm(p['Received As'])},{recv:num(p['Amount'])}));pl.push(R(p['Date'],{},{recv:num(p['Amount'])}));});
+    tab('l').forEach(function(l){var fail=/fail/i.test(l['Result']||''),u=num(l['Rig Truck Diesel Used L'])+num(l['Support Truck Diesel Used L'])+num(l['Storage Tank Diesel Used L']);
+      drill.push(R(l['Date'],{'Driller':list(l['Driller']),'Driver':list(l['Rig Truck Driver']),'Village':nm(l['Village']),'Customer':nm(l['Customer']),'Drilling dia':nm(l['Drilling Diameter']),'Casing dia':fail?'—':nm(l['Casing Diameter']),'Bit size':nm(l['Drilling Bit Size']),'Result':fail?'Fail':(l['Result']?'Pass':'—'),'Casing by':fail?'—':nm(l['Casing By'])},
+        {bores:1,pass:fail?0:1,fail:fail?1:0,ft:num(l['Drilling Depth ft']),cas:num(l['Casing Depth ft']),co:num(l['Company Casing ft']),cu:num(l['Customer Casing ft']),sup:num(l['Support Casing ft']),dsl:u,comp:num(l['Compressor Hours']),km:num(l['Rig Truck km from previous bore'])}));
+      [['Rig truck','Rig Truck'],['Support truck','Support Truck'],['Storage tank','Storage Tank']].forEach(function(t){var used=num(l[t[1]+' Diesel Used L']);if(!used)return;
+        dsl.push(R(l['Date'],{'Tank':t[0]},{used:used,tr:num(l[t[1]+' Transport L']),dr:num(l[t[1]+' Drilling L'])}));});
+      var co=num(l['Company Casing ft']);if(co&&!fail)cas.push(R(l['Date'],{'Pipe size':size(l['Casing Diameter']||(/^\s*8/.test(l['Drilling Diameter']||'')?'10':'7'))},{used:co}));
+      pl.push(R(l['Date'],{},{dsl:u}));});
+    tab('f').forEach(function(f){var cu=/^cust/i.test(f['Paid By']||''),L=num(f['Litres']),a=num(f['Amount'])||L*num(f['Rate']);
+      dsl.push(R(f['Date'],{'Tank':tankOf(f['Tank']),'Paid by':cu?'Customer':'Company','Vendor':cu?'—':nm(f['Vendor']),'Village':nm(f['Village'])},{n:1,L:L,coL:cu?0:L,amt:cu?0:a,cuL:cu?L:0}));});
+    tab('c').forEach(function(c){var cu=/^cust/i.test(c['Loaded From']||''),ft=num(c['Total ft']);
+      cas.push(R(c['Date'],{'Pipe size':size(c['Pipe Size']),'Loaded from':cu?'Customer':nm(c['Loaded From']),'Vendor':cu?'—':nm(c['Vendor'])},{n:1,pipes:num(c['Pipes']),ft:ft,coft:cu?0:ft,amt:num(c['Amount'])}));});
+    tab('vb').forEach(function(r){ven.push(R(r['Date'],{'Vendor':nm(r['Vendor Name']),'Supplies':nm(r['Supplies']),'Item':nm(r['Item'])},{billed:num(r['Amount']),qty:num(r['Qty'])}));pl.push(R(r['Date'],{},{vbill:num(r['Amount'])}));});
+    tab('vp').forEach(function(r){var st=/settle/i.test(r['Mode']||'');ven.push(R(r['Date'],{'Vendor':nm(r['Vendor Name']),'Supplies':nm(r['Supplies']),'Mode':nm(r['Mode']||'Cash')},st?{setl:num(r['Amount'])}:{paid:num(r['Amount'])}));});
+    tab('s').forEach(function(r){var d=r['Month']?String(r['Month']).slice(0,7)+'-01':r['Date'];staff.push(R(d,{'Employee':nm(r['Employee Name']),'Work':nm(r['Work'])},{earned:num(r['Earned']),fcut:num(r['Future Cut']),days:num(r['Days'])}));pl.push(R(d,{},{sal:num(r['Earned'])}));});
+    tab('e').forEach(function(r){var a=num(r['Amount'])*(isIn(r)?-1:1),pu=String(r['Purpose']||''),m={};
+      if(/^(salary|advance)$/i.test(pu))m.spaid=a;else if(/cut|loan/i.test(pu))m.cutg=a;else{m.other=a;pl.push(R(r['Date'],{},{other:a}));}
+      staff.push(R(r['Date'],{'Employee':nm(r['Employee Name']),'Purpose':nm(pu)},m));});
+    tab('o').forEach(function(r){staff.push(R(r['Date'],{'Office category':nm(r['Category'])},{off:num(r['Amount'])}));pl.push(R(r['Date'],{},{off:num(r['Amount'])}));});
+    tab('lv').forEach(function(r){staff.push(R(r['From'],{'Employee':nm(r['Employee Name']),'Leave type':nm(r['Type']||'Unpaid')},{lv:num(r['Days'])}));});
+  }else if(D){ /* old Google script: only month totals and drillers by month */
+    (D.months||[]).forEach(function(m){pl.push(R(m.month,{},{billed:m.billed||0,recv:m.received||0,vbill:m.vBilled||0,sal:m.salEarned||0,off:m.office||0,other:m.empOther||0,bores:m.bores||0,dsl:m.dieselL||0}));});
+    (D.trends||[]).forEach(function(t){drill.push(R(t[0],{'Driller':[nm(t[1])]},{bores:t[2],ft:t[3],cas:t[4],dsl:t[5],comp:t[6]}));});
+  }
+  var perf=[],exp=[],vpay=[],mar=[],act=[],note='';
+  if(F){
+    tab('l').forEach(function(l){var fail=/fail/i.test(l['Result']||'');perf.push(R(l['Date'],{'Driller':list(l['Driller']),'Drilling dia':nm(l['Drilling Diameter']),'Village':nm(l['Village'])},
+      {bores:1,pass:fail?0:1,ft:num(l['Drilling Depth ft']),dsl:num(l['Rig Truck Diesel Used L'])+num(l['Support Truck Diesel Used L'])+num(l['Storage Tank Diesel Used L']),comp:num(l['Compressor Hours'])}));});
+    var EX=function(d,ty,cat,to,a){var x=R(d,{'Type':ty,'Category':cat,'Paid to':to},{amt:a,n:1});x.lab=dmy(x.d)+' · '+T(ty)+' · '+cat+(to!=='—'?' · '+to:'');exp.push(x);};
+    tab('vb').forEach(function(r){EX(r['Date'],'Vendor purchase',nm(r['Supplies']),nm(r['Vendor Name']),num(r['Amount']));});
+    tab('s').forEach(function(r){EX(r['Month']?String(r['Month']).slice(0,7)+'-01':r['Date'],'Salaries',nm(r['Work']),nm(r['Employee Name']),num(r['Earned']));});
+    tab('e').forEach(function(r){var pu=String(r['Purpose']||'');if(/^(salary|advance)$/i.test(pu)||/cut|loan/i.test(pu))return;EX(r['Date'],'Employee spend',nm(pu),nm(r['Employee Name']),num(r['Amount'])*(isIn(r)?-1:1));});
+    tab('o').forEach(function(r){EX(r['Date'],'Office',nm(r['Category']),'—',num(r['Amount']));});
+    tab('vp').forEach(function(r){var st=/settle/i.test(r['Mode']||''),x=R(r['Date'],{'Vendor':nm(r['Vendor Name']),'Supplies':nm(r['Supplies']),'Mode':nm(r['Mode']||'Cash')},st?{n:1,setl:num(r['Amount'])}:{n:1,paid:num(r['Amount'])});
+      x.lab=dmy(x.d)+' · '+x.v['Vendor']+' · '+x.v['Mode']+(r['Reference No']?' · '+r['Reference No']:'');vpay.push(x);});
+    tab('act').forEach(function(r){var t=String(r['Time']||''),x=R(t.slice(0,10),{'App':nm(r['App']),'Action':nm(r['Action']),'Kind':nm(r['Kind'])},{n:1});x.k=t.slice(11);
+      x.lab=t.slice(0,16)+' · '+nm(r['App'])+' · '+nm(r['Action'])+(r['ID']?' · '+r['ID']:'')+(r['Subject']?' — '+r['Subject']:'');act.push(x);});
+    /* ---- profit per bore ---- */
+    var S0=F.rates||{},lg=tab('l'),bl=tab('b');
+    var dA=0,dL=0;tab('f').forEach(function(f){if(/^cust/i.test(f['Paid By']||''))return;var L=num(f['Litres']),a=num(f['Amount'])||L*num(f['Rate']);if(a>0&&L>0){dA+=a;dL+=L;}});
+    var dRate=dL?dA/dL:(num(S0.diesel)||94);
+    var cs={},cAll=[0,0];tab('c').forEach(function(c){if(/^cust/i.test(c['Loaded From']||''))return;var a=num(c['Amount']),ft=num(c['Total ft']);if(a>0&&ft>0){var k=size(c['Pipe Size']),o=cs[k]||(cs[k]=[0,0]);o[0]+=a;o[1]+=ft;cAll[0]+=a;cAll[1]+=ft;}});
+    var cRate=function(k){var o=cs[k];return o?o[0]/o[1]:(cAll[1]?cAll[0]/cAll[1]:0);};
+    var life={Bit:num(S0.bitLife)||12000,Hammer:num(S0.hammerLife)||50000},tr={},kr={Bit:[0,0],Hammer:[0,0]};
+    tab('t').forEach(function(t){var a=num(t['Amount']),id=String(t['Tool ID']||'').trim(),kd=/ham/i.test(t['Kind']||'')?'Hammer':'Bit';if(!(a>0)||!id)return;var r=a/(num(t['Estimated Life ft'])||life[kd]);tr[id]=(tr[id]||0)+r;kr[kd][0]+=r;kr[kd][1]++;});
+    var totFt=0;lg.forEach(function(l){totFt+=num(l['Drilling Depth ft'])+num(l['Casing Depth ft'])+num(l['Support Casing ft']);});
+    var vk={Bit:0,Hammer:0},isMat=function(s){return /diesel|pipe|casing|hammer|\bbits?\b/i.test(s);};
+    tab('vb').forEach(function(r){var s=(r['Supplies']||'')+' '+(r['Item']||'');if(/hammer/i.test(s))vk.Hammer+=num(r['Amount']);else if(/\bbits?\b/i.test(s))vk.Bit+=num(r['Amount']);});
+    var kRate=function(kd){return kr[kd][1]?kr[kd][0]/kr[kd][1]:(totFt?vk[kd]/totFt:0);};
+    var tRate=function(id,kd){id=String(id||'').trim();return id&&tr[id]!=null?tr[id]:kRate(kd);};
+    var oh={},addO=function(d,a){var m=ymd(d).slice(0,7);if(m)oh[m]=(oh[m]||0)+a;};
+    tab('s').forEach(function(r){addO(r['Month']?String(r['Month']).slice(0,7)+'-01':r['Date'],num(r['Earned']));});
+    tab('e').forEach(function(r){var pu=String(r['Purpose']||'');if(/^(salary|advance)$/i.test(pu)||/cut|loan/i.test(pu))return;addO(r['Date'],num(r['Amount'])*(isIn(r)?-1:1));});
+    tab('o').forEach(function(r){addO(r['Date'],num(r['Amount']));});
+    tab('vb').forEach(function(r){if(!isMat((r['Supplies']||'')+' '+(r['Item']||'')))addO(r['Date'],num(r['Amount']));});
+    var B={};bl.forEach(function(b){var id=b['Borewell ID'];if(id)(B[id]=B[id]||{}).b=b;});lg.forEach(function(l){var id=l['Borewell ID'];if(id)(B[id]=B[id]||{}).l=l;});
+    var bm={};Object.keys(B).forEach(function(id){var o=B[id];o.d=ymd((o.l||o.b)['Date']);var m=o.d.slice(0,7);if(m)bm[m]=(bm[m]||0)+1;});
+    Object.keys(B).forEach(function(id){var o=B[id],b=o.b,l=o.l,m=o.d.slice(0,7),dsl=0,cas=0,tool=0,fail;
+      var cust=b?(b['Customer Name']||String(b['Customer']||'').split(' - ')[0]):l['Customer'],ft=b?num(b['Depth']):0;
+      if(l){fail=/fail/i.test(l['Result']||'');ft=num(l['Drilling Depth ft'])||ft;
+        dsl=(num(l['Rig Truck Diesel Used L'])+num(l['Support Truck Diesel Used L'])+num(l['Storage Tank Diesel Used L']))*dRate;
+        if(!fail)cas=num(l['Company Casing ft'])*cRate(size(l['Casing Diameter']||(/^\s*8/.test(l['Drilling Diameter']||'')?'10':'7')));
+        tool=num(l['Drilling Depth ft'])*(tRate(l['Drilling Hammer ID'],'Hammer')+tRate(l['Drilling Bit ID'],'Bit'))+num(l['Casing Depth ft'])*(tRate(l['Casing Hammer ID'],'Hammer')+tRate(l['Casing Bit ID'],'Bit'))
+          +num(l['Support Casing ft'])*(tRate(l['Support Hammer ID'],'Hammer')+tRate(l['Support Bit ID'],'Bit'));}
+      else fail=/fail/i.test(b['Casing By']||'');
+      mar.push(R(o.d,{'Customer':nm(cust),'Village':nm(b?b['Location']:l['Village']),'Driller':l?list(l['Driller']):['—'],'Drilling dia':nm(l?l['Drilling Diameter']:b['Diameter']),'Result':fail?'Fail':'Pass','Billed?':b?'Billed':'Not billed','Bore log?':l?'Yes':'No'},
+        {bores:1,ft:ft,billed:b?num(b['Total Bill']):0,dsl:dsl,cas:cas,tool:tool,ovh:m&&bm[m]?(oh[m]||0)/bm[m]:0},id+' · '+nm(cust)+' · '+dmy(o.d)+(b?'':' · '+T('not billed'))+(l?'':' · '+T('no bore log'))));});
+    var r0=function(n){return Math.round(n*100)/100;};
+    note='Rates used: diesel ₹'+r0(dRate)+'/L ('+(dL?'average of company diesel fills':'Settings CustDieselRate')+'); company casing '+(Object.keys(cs).length?Object.keys(cs).sort().map(function(k){return k+' ₹'+r0(cs[k][0]/cs[k][1])+'/ft';}).join(', '):'– no casing load amounts yet')
+      +' (average of vendor casing loads); bits ₹'+r0(kRate('Bit'))+'/ft, hammers ₹'+r0(kRate('Hammer'))+'/ft (price ÷ life, Hammers & Bits tab). Company expenses per bore = that month’s salaries + employee spend + office + other vendor bills (not diesel, pipes, bits, hammers) ÷ bores that month. A bore with no bore log has no diesel, casing or tool cost.';
+  }else if(D){(D.months||[]).forEach(function(m){perf.push(R(m.month,{},{bores:m.logs||m.bores||0,ft:m.drillFt||0}));});}
+  var dv=function(a,b){return function(s){return s[b]?s[a]/s[b]:0;};};
+  X.bill={icon:'🧾',t:'Bores & billing',rows:bill,dims:['Customer','Village','Diameter','Casing by','Result','Customer type','Received as'],
+    ms:[{k:'bores',h:'Bores'},{k:'ft',h:'Footage'},{k:'avg',h:'Avg ft',f:dv('ft','bores'),x:1},{k:'cas',h:'Casing ft',x:1},{k:'sup',h:'Support ft',x:1},{k:'lab',h:'Labour ₹',r:1,x:1},{k:'billed',h:'Billed ₹',r:1},{k:'recv',h:'Received ₹',r:1,c:'pos'},{k:'bal',h:'Balance ₹',r:1,f:function(s){return (s.billed||0)-(s.recv||0);},c:'neg'}],
+    tiles:['bores','ft','billed','recv','bal'],sum:function(s){return (s.bores||0)+' '+T('bores')+' · '+rs(s.billed||0);}};
+  X.drill={icon:'🛠',t:'Drilling (bore logs)',rows:drill,dims:['Driller','Driver','Village','Customer','Drilling dia','Casing dia','Bit size','Result','Casing by'],
+    ms:[{k:'bores',h:'Bores'},{k:'pass',h:'Pass',c:'pos'},{k:'fail',h:'Fail',c:'neg'},{k:'ft',h:'Footage'},{k:'avg',h:'Avg ft',f:dv('ft','bores')},{k:'cas',h:'Casing ft',x:1},{k:'co',h:'Company ft',x:1},{k:'cu',h:'Customer ft',x:1},{k:'sup',h:'Support ft',x:1},
+      {k:'dsl',h:'Diesel L'},{k:'lpb',h:'L per bore',f:dv('dsl','bores'),x:1},{k:'comp',h:'Compressor h',x:1},{k:'hpb',h:'Hours per bore',f:dv('comp','bores'),x:1},{k:'km',h:'Rig km',x:1}],
+    tiles:['bores','pass','fail','ft','avg','dsl'],sum:function(s){return (s.bores||0)+' '+T('bores')+' · '+inr(s.ft||0)+' ft';}};
+  X.dsl={icon:'⛽',t:'Diesel',rows:dsl,dims:['Tank','Paid by','Vendor','Village'],
+    ms:[{k:'n',h:'Fills'},{k:'L',h:'Filled L'},{k:'used',h:'Used L'},{k:'tr',h:'Transport L',x:1},{k:'dr',h:'Drilling L',x:1},{k:'amt',h:'Amount ₹',r:1},{k:'rate',h:'₹ per L',r:1,f:dv('amt','coL')}],
+    tiles:['L','used','amt','rate'],sum:function(s){return inr(s.L||0)+' L · '+rs(s.amt||0);}};
+  X.cas={icon:'🧱',t:'Casing pipes',rows:cas,dims:['Pipe size','Loaded from','Vendor'],
+    ms:[{k:'n',h:'Loads'},{k:'pipes',h:'Pipes'},{k:'ft',h:'Loaded ft'},{k:'used',h:'Used ft (company)'},{k:'left',h:'Loaded − used ft',f:function(s){return (s.coft||0)-(s.used||0);},c:'neg'},{k:'amt',h:'Amount ₹',r:1}],
+    tiles:['ft','used','left','amt'],sum:function(s){return inr(s.ft||0)+' ft · '+rs(s.amt||0);}};
+  X.ven={icon:'🏪',t:'Vendors',rows:ven,dims:['Vendor','Supplies','Item','Mode'],
+    ms:[{k:'billed',h:'Billed ₹',r:1},{k:'qty',h:'Qty',only:'Item'},{k:'paid',h:'Paid ₹',r:1,c:'pos'},{k:'setl',h:'Settled ₹',r:1,x:1},{k:'bal',h:'Pending ₹',r:1,f:function(s){return (s.billed||0)-(s.paid||0)-(s.setl||0);},c:'neg'}],
+    tiles:['billed','paid','bal'],sum:function(s){return rs(s.billed||0)+' · '+rs(s.paid||0);}};
+  X.staff={icon:'👷',t:'Employees & office',rows:staff,dims:['Employee','Work','Purpose','Office category','Leave type'],
+    ms:[{k:'earned',h:'Earned ₹',r:1},{k:'spaid',h:'Salary paid ₹',r:1,c:'pos'},{k:'fcut',h:'Future cut ₹',r:1,x:1},{k:'cutg',h:'Cut given ₹',r:1,x:1},{k:'other',h:'Other spend ₹',r:1},{k:'off',h:'Office ₹',r:1},{k:'lv',h:'Leave days'},{k:'days',h:'Days',x:1}],
+    tiles:['earned','spaid','other','off','lv'],sum:function(s){return rs(s.earned||0)+' · '+T('Office ₹').replace(' ₹','')+' '+rs(s.off||0);}};
+  X.pl={icon:'📅',t:'Profit by month',rows:pl,dims:[],
+    ms:[{k:'bores',h:'Bores'},{k:'billed',h:'Billed ₹',r:1},{k:'recv',h:'Received ₹',r:1,x:1},{k:'vbill',h:'Vendor bills ₹',r:1},{k:'sal',h:'Salaries ₹',r:1},{k:'off',h:'Office ₹',r:1},{k:'other',h:'Other spend ₹',r:1,x:1},{k:'dsl',h:'Diesel L',x:1},
+      {k:'profit',h:'Profit ₹',r:1,f:function(s){return (s.billed||0)-(s.vbill||0)-(s.sal||0)-(s.off||0)-(s.other||0);},c:'sign'}],
+    tiles:['billed','vbill','sal','off','profit'],sum:function(s){var p=(s.billed||0)-(s.vbill||0)-(s.sal||0)-(s.off||0)-(s.other||0);return T('Profit ₹').replace(' ₹','')+' '+rs(p);}};
+  var prof=function(s){return (s.billed||0)-(s.dsl||0)-(s.cas||0)-(s.tool||0)-(s.ovh||0);};
+  X.margin={icon:'💹',t:'Profit per bore',rows:mar,each:1,eachT:'Each bore',g0:'Each',chart:'profit',note:note,dims:['Customer','Village','Driller','Drilling dia','Result','Billed?','Bore log?'],
+    ms:[{k:'bores',h:'Bores',x:1},{k:'ft',h:'Footage',x:1},{k:'billed',h:'Billed ₹',r:1},{k:'dsl',h:'Diesel ₹',r:1},{k:'cas',h:'Casing ₹',r:1},{k:'tool',h:'Bits & hammers ₹',r:1},{k:'ovh',h:'Company exp. ₹',r:1},
+      {k:'cost',h:'Total cost ₹',r:1,x:1,f:function(s){return (s.dsl||0)+(s.cas||0)+(s.tool||0)+(s.ovh||0);}},{k:'profit',h:'Profit ₹',r:1,f:prof,c:'sign'},{k:'mpct',h:'Margin %',pct:1,f:function(s){return s.billed?prof(s)/s.billed*100:0;},c:'sign'}],
+    tiles:['billed','cost','profit','mpct'],sum:function(s){return T('Margin %').replace(' %','')+' '+(s.billed?Math.round(prof(s)/s.billed*100):0)+'% · '+rs(prof(s));}};
+  X.perf={icon:'📈',t:'Drilling per month',rows:perf,g0:'Month',chart:'ft',dims:['Driller','Drilling dia','Village'],
+    ms:[{k:'bores',h:'Bores'},{k:'ft',h:'Footage',bar:1},{k:'avg',h:'Avg ft',f:dv('ft','bores')},{k:'_days',h:'Working days'},{k:'fpd',h:'Ft per day',f:dv('ft','_days')},{k:'pp',h:'Pass %',pct:1,f:function(s){return s.bores&&s.pass!=null?s.pass/s.bores*100:0;}},
+      {k:'dpf',h:'Diesel L / 100 ft',x:1,f:function(s){return s.ft?(s.dsl||0)/s.ft*100:0;}},{k:'comp',h:'Compressor h',x:1}],
+    tiles:['ft','bores','avg','fpd'],sum:function(s){return inr(s.ft||0)+' ft · '+(s.bores||0)+' '+T('bores');}};
+  X.vpay={icon:'💸',t:'Vendor payments',rows:vpay,each:1,eachT:'Each payment',g0:'Each',chart:'paid',dims:['Vendor','Supplies','Mode'],
+    ms:[{k:'n',h:'Payments'},{k:'paid',h:'Paid ₹',r:1,c:'pos'},{k:'setl',h:'Settled ₹',r:1}],tiles:['paid','setl','n'],sum:function(s){return rs(s.paid||0)+' · '+(s.n||0);}};
+  X.exp={icon:'🧮',t:'Expenses',rows:exp,each:1,eachT:'Each entry',g0:'Type',chart:'amt',dims:['Type','Category','Paid to'],
+    ms:[{k:'n',h:'Entries',x:1},{k:'amt',h:'Amount ₹',r:1,bar:1}],tiles:['amt','n'],sum:function(s){return rs(s.amt||0);}};
+  X.act={icon:'📜',t:'Activity log',rows:act,each:1,eachT:'Each change',g0:'Each',noChart:1,dims:['App','Action','Kind'],
+    ms:[{k:'n',h:'Count'}],tiles:['n'],sum:function(s){return (s.n||0)+'';}};
+  return X;}
+var ORDER=['margin','perf','bill','drill','dsl','cas','ven','vpay','exp','staff','pl','act'],DS={};
+function gname(ds,g){return g==='Each'?T(ds.eachT||'Each entry'):T(g);}
+
+/* ================= engine ================= */
+function ui(k){var u=UI[k]||(UI[k]={});if(!u.p)u.p='y';if(!u.f)u.f={};if(u.q==null)u.q='';if(!u.g)u.g=(DS[k]&&DS[k].g0)||'Month';return u;}
+function saveUI(){try{localStorage.setItem(UKEY,JSON.stringify(UI));}catch(e){}}
+function range(u){var t=today(),y=+t.slice(0,4),m=+t.slice(5,7);
+  if(u.p==='m')return [t.slice(0,7)+'-01','9999-12-31'];
+  if(u.p==='l'){var ly=m===1?y-1:y,lm=m===1?12:m-1,k=ly+'-'+String(lm).padStart(2,'0');return [k+'-01',k+'-'+String(new Date(ly,lm,0).getDate()).padStart(2,'0')];}
+  if(u.p==='y')return [y+'-01-01','9999-12-31'];
+  if(u.p==='py')return [(y-1)+'-01-01',(y-1)+'-12-31'];
+  if(u.p==='c'){var a=u.from||'0000-01-01',b=u.to||'9999-12-31';return a<=b?[a,b]:[b,a];}
+  return ['0000-01-01','9999-12-31'];}
+function dval(r,dim){if(dim==='Month')return r.d?r.d.slice(0,7):undefined;if(dim==='Year')return r.d?r.d.slice(0,4):undefined;return r.v[dim];}
+function hit(v,want){if(v===undefined)return false;return Array.isArray(v)?v.some(function(x){return x.toLowerCase()===want.toLowerCase();}):String(v).toLowerCase()===want.toLowerCase();}
+function inPeriod(ds,u,skip){var r=range(u),all=u.p==='a';return ds.rows.filter(function(x){if(!all&&(!x.d||x.d<r[0]||x.d>r[1]))return false;
+  for(var k in u.f){if(k===skip||!u.f[k])continue;if(!hit(dval(x,k),u.f[k]))return false;}return true;});}
+function addM(s,m){for(var k in m)s[k]=(s[k]||0)+m[k];}
+function val(ms,s){return ms.f?ms.f(s):(s[ms.k]||0);}
+function shown(ds,u){return ds.ms.filter(function(m){return (!m.x||u.all)&&(!m.only||m.only===u.g);});}
+function calc(k){var ds=DS[k],u=ui(k),L=inPeriod(ds,u),G={},tot={};
+  var td={};
+  L.forEach(function(x,i){addM(tot,x.m);if(x.d)td[x.d]=1;
+    if(u.g==='Each'){var ek=(x.d||'')+' '+(x.k||'')+'|'+('00000'+i).slice(-6),eo=G[ek]={label:x.lab||x.d,s:{},n:1,days:{}};addM(eo.s,x.m);if(x.d)eo.days[x.d]=1;return;}
+    var v=dval(x,u.g);if(v===undefined)return;(Array.isArray(v)?v:[v]).forEach(function(g){var key=String(g).toLowerCase(),o=G[key]||(G[key]={label:g,s:{},n:0,days:{}});addM(o.s,x.m);o.n++;if(x.d)o.days[x.d]=1;});});
+  Object.keys(G).forEach(function(k){G[k].s._days=Object.keys(G[k].days).length;});tot._days=Object.keys(td).length;
+  var ms=shown(ds,u),q=String(u.q||'').trim().toLowerCase(),keys=Object.keys(G).filter(function(key){var lb=String(G[key].label).toLowerCase();return !q||lb.indexOf(q)>=0||String(monTxt(G[key].label)).toLowerCase().indexOf(q)>=0;});
+  var sk=u.sk,sd=u.sd||-1,timeG=u.g==='Month'||u.g==='Year'||u.g==='Each';
+  var sm=sk?ms.filter(function(m){return m.k===sk;})[0]:null;
+  keys.sort(function(a,b){if(sm){var d=val(sm,G[a].s)-val(sm,G[b].s);return d*sd||(a<b?-1:1);}if(timeG)return a<b?1:-1;var m0=ms[0];var d2=val(m0,G[b].s)-val(m0,G[a].s);return d2||(a<b?-1:1);});
+  return {ds:ds,u:u,G:G,keys:keys,tot:tot,ms:ms,n:L.length};}
+function short(v){var a=Math.abs(v),sg=v<0?'-':'';return a>=1e7?sg+(a/1e7).toFixed(1)+'Cr':a>=1e5?sg+(a/1e5).toFixed(1)+'L':a>=1e3?sg+(a/1e3).toFixed(a>=1e4?0:1)+'k':sg+Math.round(a);}
+function chart(C){var ds=C.ds,u=C.u;if(ds.noChart||!C.keys.length)return '';
+  var m=(u.sk&&C.ms.filter(function(x){return x.k===u.sk;})[0])||C.ms.filter(function(x){return x.k===ds.chart;})[0]||C.ms[0];if(!m)return '';
+  var time=u.g==='Month'||u.g==='Year',ks=C.keys.slice();
+  if(time){ks.sort();ks=ks.slice(-12);}else ks=ks.slice(0,u.g==='Each'?15:10);
+  var vs=ks.map(function(k){return val(m,C.G[k].s);}),mx=Math.max.apply(null,vs.map(Math.abs).concat([1])),neg=vs.some(function(v){return v<0;});
+  var col=function(v){return v<0?'#B3261E':m.c==='neg'&&v>0?'#B3261E':'#00897B';};
+  var lab=function(k){var l=C.G[k].label;return u.g==='Month'?monTxt(l).replace(/ 20(\d\d)/," '$1"):u.g==='Each'?String(l).split(' · ')[0]:String(l);};
+  var h='<div class="chart"><div class="chh">📊 '+esc(T(m.h))+' <small>('+esc(gname(ds,u.g))+')</small></div>';
+  if(time){var W=340,H=170,b=22,n=ks.length,bw=Math.min(36,(W-10)/n-6),z=neg?H/2:H-b,sc=(neg?H/2-16:H-b-16)/mx;
+    h+='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img">';
+    ks.forEach(function(k,i){var v=vs[i],x=5+i*(W-10)/n+((W-10)/n-bw)/2,bh=Math.abs(v)*sc,y=v<0?z:z-bh;
+      h+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(1,bh).toFixed(1)+'" rx="3" fill="'+col(v)+'"/>'
+       +'<text x="'+(x+bw/2).toFixed(1)+'" y="'+(v<0?y+bh+10:y-3).toFixed(1)+'" font-size="9" text-anchor="middle" fill="currentColor">'+esc(m.pct?Math.round(v)+'%':short(v))+'</text>'
+       +'<text x="'+(x+bw/2).toFixed(1)+'" y="'+(H-6)+'" font-size="9" text-anchor="middle" fill="currentColor">'+esc(lab(k))+'</text>';});
+    h+='<line x1="0" x2="'+W+'" y1="'+z+'" y2="'+z+'" stroke="currentColor" stroke-opacity=".3"/></svg>';}
+  else{h+=ks.map(function(k,i){var v=vs[i],w=Math.max(1,Math.round(Math.abs(v)/mx*100));
+    return '<div class="hb2"><span>'+esc(glabel(u.g,lab(k)))+'</span><div><i style="width:'+w+'%;background:'+col(v)+'"></i><b>'+esc(fmt(m,v))+'</b></div></div>';}).join('');}
+  return h+'<div class="hint">'+esc(T('Tap a column heading to chart it.'))+'</div></div>';}
+function fmt(m,v){return m.pct?Math.round(v)+'%':m.r?rs(v):inr(Math.round(v*100)/100);}
+function cls(m,v){if(!m.c||!v)return '';if(m.c==='sign')return v<0?'neg':'pos';if(m.c==='neg')return v>0.5?'neg':(v<-0.5?'pos':'');return m.c;}
+function glabel(g,v){return g==='Each'?v:g==='Month'?monTxt(v):(v==='Pass'||v==='Fail'||v==='Customer'||v==='Company'||v==='Rig truck'||v==='Support truck'||v==='Storage tank')?T(v):v;}
+var PER=[['m','This month'],['l','Last month'],['y','This year'],['py','Last year'],['a','All time'],['c','Custom']];
+function perTxt(u){var r=range(u),t=today();if(u.p==='a')return T('All time');return dmy(r[0])+' – '+dmy(r[1]>t?t:r[1]);}
+function renderRep(){var C=calc(DSK),ds=C.ds,u=C.u;C.mx={};C.ms.forEach(function(m){if(m.bar)C.keys.forEach(function(k){C.mx[m.k]=Math.max(C.mx[m.k]||0,Math.abs(val(m,C.G[k].s)));});});
+  $('rTitle').textContent=ds.icon+' '+T(ds.t);
+  $('pSeg').innerHTML=PER.map(function(x){return '<button type="button" data-p="'+x[0]+'" class="'+(u.p===x[0]?'on':'')+'">'+esc(T(x[1]))+'</button>';}).join('');
+  var pr=range(u),tdy=today();$('pFrom').value=u.p==='a'?'':pr[0];$('pTo').value=u.p==='a'?'':(pr[1]>tdy?tdy:pr[1]);
+  $('pTxt').textContent=perTxt(u);
+  /* filters: one drop-down per dimension, values from this period */
+  $('fBox').innerHTML=ds.dims.map(function(dim){var cnt={};inPeriod(ds,u,dim).forEach(function(x){var v=dval(x,dim);if(v===undefined)return;(Array.isArray(v)?v:[v]).forEach(function(g){cnt[g]=(cnt[g]||0)+1;});});
+      var ks=Object.keys(cnt).sort(function(a,b){return a.localeCompare(b);});if(u.f[dim]&&ks.indexOf(u.f[dim])<0)ks.unshift(u.f[dim]);
+      return '<div class="f"><label>'+esc(T(dim))+'</label><select data-fd="'+esc(dim)+'"><option value="">'+esc(T('All'))+'</option>'+ks.map(function(v){return '<option value="'+esc(v)+'"'+(u.f[dim]===v?' selected':'')+'>'+esc(glabel(dim,v))+(cnt[v]?' ('+cnt[v]+')':'')+'</option>';}).join('')+'</select></div>';}).join('');
+  if($('fQ')!==document.activeElement)$('fQ').value=u.q||'';
+  var act=Object.keys(u.f).filter(function(k){return u.f[k];});
+  $('fCnt').textContent=act.length||u.q?'('+(act.length+(u.q?1:0))+')':'';
+  $('fChips').innerHTML=act.map(function(k){return '<span class="chip" data-fx="'+esc(k)+'">'+esc(T(k))+': '+esc(glabel(k,u.f[k]))+'<b>✕</b></span>';}).join('')+(u.q?'<span class="chip" data-fx="__q">🔍 '+esc(u.q)+'<b>✕</b></span>':'');
+  var gs=(ds.each?['Each']:[]).concat(['Month','Year']).concat(ds.dims);if(gs.indexOf(u.g)<0)u.g=ds.g0||'Month';
+  $('gSeg').innerHTML=gs.map(function(g){return '<button type="button" data-g="'+esc(g)+'" class="'+(u.g===g?'on':'')+'">'+esc(gname(ds,g))+'</button>';}).join('');
+  var mm={};ds.ms.forEach(function(m){mm[m.k]=m;});
+  $('rTiles').innerHTML=ds.tiles.map(function(k){var m=mm[k],v=val(m,C.tot),c=cls(m,v);return '<div class="rt'+(c==='neg'?' red':c==='pos'?' grn':'')+'"><b>'+fmt(m,v)+'</b><span>'+esc(T(m.h))+'</span></div>';}).join('');
+  if(!ds.rows.length&&!(D&&D.facts)){$('rTab').innerHTML='<div class="empty">'+esc(T(D?'Update the Google script (Dashboard.gs) to see this report.':'Nothing yet – tap Refresh.'))+'</div>';}
+  else if(!C.keys.length)$('rTab').innerHTML='<div class="empty">'+esc(T('Nothing in this period.'))+'</div>';
+  else $('rTab').innerHTML=chart(C)+'<table class="rtab"><tr><th data-sk="">'+esc(gname(ds,u.g))+'</th>'+C.ms.map(function(m){return '<th data-sk="'+m.k+'" class="'+(u.sk===m.k?'s'+(u.sd===1?' up':''):'')+'">'+esc(T(m.h))+'</th>';}).join('')+'</tr>'
+    +C.keys.map(function(key){var o=C.G[key];return '<tr'+(u.g==='Each'?'':' data-k="'+esc(o.label)+'"')+'><td>'+(u.g==='Each'?'<small>':'<b>')+esc(glabel(u.g,o.label))+(u.g==='Each'?'</small>':'</b>')+'</td>'+C.ms.map(function(m){var v=val(m,o.s);return '<td class="'+cls(m,v)+'">'+fmt(m,v)+(m.bar&&C.mx[m.k]?'<div class="bar" style="width:'+Math.max(2,Math.round(Math.abs(v)/C.mx[m.k]*100))+'%"></div>':'')+'</td>';}).join('')+'</tr>';}).join('')
+    +'<tr class="tot"><td>'+esc(T('Total'))+' ('+C.keys.length+')</td>'+C.ms.map(function(m){var v=val(m,C.tot);return '<td class="'+cls(m,v)+'">'+(m.only?'':fmt(m,v))+'</td>';}).join('')+'</tr></table>';
+  $('rHint').textContent=(ds.note?ds.note+' ':'')+(u.g==='Each'?'':T('Tap a row to open it (filter) – months open the month.'));
+  $('rCols').textContent=T(u.all?'Show main columns':'Show all columns');$('rCols').classList.toggle('hidden',!ds.ms.some(function(m){return m.x;}));
+  saveUI();return C;}
+function drill(label){var u=ui(DSK),ds=DS[DSK];if(u.g==='Each')return;
+  if(u.g==='Month'){var y=+label.slice(0,4),m=+label.slice(5,7);u.p='c';u.from=label+'-01';u.to=label+'-'+String(new Date(y,m,0).getDate()).padStart(2,'0');u.g=ds.dims[0]||'Month';}
+  else if(u.g==='Year'){u.p='c';u.from=label+'-01-01';u.to=label+'-12-31';u.g='Month';}
+  else{u.f[u.g]=label;var nx=ds.dims.filter(function(d){return !u.f[d];})[0];u.g='Month';if(!nx)u.g='Month';}
+  u.q='';renderRep();window.scrollTo(0,0);}
+function csv(){var C=calc(DSK),u=C.u,q=function(x){x=String(x==null?'':x);return /[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x;};
+  var L=[[T(C.ds.t)+' – '+perTxt(u)+(Object.keys(u.f).filter(function(k){return u.f[k];}).map(function(k){return ' · '+T(k)+': '+u.f[k];}).join(''))],[gname(C.ds,u.g)].concat(C.ms.map(function(m){return T(m.h);}))]
+    .concat(C.keys.map(function(key){var o=C.G[key];return [u.g==='Month'?monTxt(o.label):o.label].concat(C.ms.map(function(m){return Math.round(val(m,o.s)*100)/100;}));}))
+    .concat([[T('Total')].concat(C.ms.map(function(m){return m.only?'':Math.round(val(m,C.tot)*100)/100;}))]);
+  var name='MB-'+C.ds.t.replace(/[^A-Za-z]+/g,'-')+'-'+today()+'.csv',text=L.map(function(r){return r.map(q).join(',');}).join('\n');
+  if(window.AndroidPrinter&&typeof window.AndroidPrinter.shareFile==='function'){window.AndroidPrinter.shareFile(name,text);return;}
+  var blob=new Blob(['\ufeff'+text],{type:'text/csv'});
+  try{var f=new File([blob],name,{type:'text/csv'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(function(){});return;}}catch(e){}
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},500);}
+function printIt(){if(window.AndroidPrinter&&typeof window.AndroidPrinter.systemPrint==='function'){window.AndroidPrinter.systemPrint();return;}try{window.print();}catch(e){}}
+
+/* ================= screens ================= */
+function homeChart(){var ds=DS.pl;if(!ds||!ds.rows.length)return '';var M={};ds.rows.forEach(function(x){if(!x.d)return;var k=x.d.slice(0,7);addM(M[k]=M[k]||{},x.m);});
+  var ks=Object.keys(M).sort().slice(-6);if(!ks.length)return '';var p=ds.ms.filter(function(m){return m.k==='profit';})[0];
+  var mx=1;ks.forEach(function(k){var s=M[k];mx=Math.max(mx,s.billed||0,(s.vbill||0)+(s.sal||0)+(s.off||0)+(s.other||0));});
+  var W=340,H=160,n=ks.length,gw=(W-10)/n,bw=Math.min(18,gw/2-4),sc=(H-40)/mx,base=H-22;
+  var h='<div class="chart"><div class="chh">📊 '+esc(T('Billed ₹'))+' <span style="color:#00897B">■</span> · '+esc(T('Expenses'))+' <span style="color:#E08A00">■</span> · '+esc(T('Profit ₹'))+'</div><svg viewBox="0 0 '+W+' '+H+'" width="100%">';
+  ks.forEach(function(k,i){var s=M[k],b=s.billed||0,e=(s.vbill||0)+(s.sal||0)+(s.off||0)+(s.other||0),pf=p.f(s),x=5+i*gw+gw/2-bw-1;
+    h+='<rect x="'+x.toFixed(1)+'" y="'+(base-b*sc).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(1,b*sc).toFixed(1)+'" rx="2" fill="#00897B"/>'
+     +'<rect x="'+(x+bw+2).toFixed(1)+'" y="'+(base-e*sc).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(1,e*sc).toFixed(1)+'" rx="2" fill="#E08A00"/>'
+     +'<text x="'+(5+i*gw+gw/2).toFixed(1)+'" y="'+(base-Math.max(b,e)*sc-4).toFixed(1)+'" font-size="9" text-anchor="middle" fill="'+(pf<0?'#B3261E':'#2E7D32')+'">'+esc(short(pf))+'</text>'
+     +'<text x="'+(5+i*gw+gw/2).toFixed(1)+'" y="'+(H-6)+'" font-size="9" text-anchor="middle" fill="currentColor">'+esc(monTxt(k).replace(/ 20(\d\d)/," '$1"))+'</text>';});
+  return h+'<line x1="0" x2="'+W+'" y1="'+base+'" y2="'+base+'" stroke="currentColor" stroke-opacity=".3"/></svg></div>';}
+function home(){var fl=D&&D.counts;
+  $('hFlags').innerHTML=fl?'<button type="button" data-go="flags">🔴 '+fl.red+'</button><button type="button" data-go="flags">🟠 '+fl.orange+'</button><button type="button" data-go="flags">🟡 '+fl.yellow+'</button>':'';
+  $('hChart').innerHTML=homeChart();
+  $('hGrid').innerHTML=ORDER.map(function(k){var ds=DS[k],y=String(new Date().getFullYear()),s={};ds.rows.forEach(function(x){if(x.d&&x.d.slice(0,4)===y)addM(s,x.m);});
+    return '<button class="rbtn" type="button" data-ds="'+k+'"><i>'+ds.icon+'</i><b>'+esc(T(ds.t))+'</b><small>'+(ds.rows.length?esc(T('This year'))+': '+esc(ds.sum(s)):'—')+'</small></button>';}).join('')
+    +'<button class="rbtn" type="button" data-go="dues"><i>💰</i><b>'+esc(T('💰 Dues').replace('💰 ',''))+'</b><small>'+(D&&D.dues?rs(D.dues.customers):'—')+'</small></button>'
+    +'<button class="rbtn" type="button" data-go="over"><i>📋</i><b>'+esc(T('📋 Overview').replace('📋 ',''))+'</b><small>'+esc(T('Bits & hammers'))+' · '+esc(T('By diameter'))+'</small></button>';
+  $('hNote').textContent=D&&!D.facts?T('Some reports need the new Dashboard.gs in the Google script – see Deploy-Now step 1.'):'';}
+function render(){['home','flags','over','dues','rep','set'].forEach(function(v){$('view-'+v).classList.toggle('hidden',v!==VIEW);});
+  document.querySelectorAll('#secrow button').forEach(function(b){var v=b.getAttribute('data-v');b.classList.toggle('on',v===VIEW&&VIEW!=='rep'||(VIEW==='rep'&&(DSK==='act'?v==='act':v==='home')));});
+  if(D)$('upd').textContent=T('Updated')+' '+(D.updated||'')+(D._offline?' · '+T('Saved copy – offline'):'');
+  if(VIEW==='set'){$('sUrl').value=S.mailUrl||'';$('sKey').value=S.mailKey||'';$('sVer').textContent=T('Version')+': Reports '+APPV+(D&&D.version?' · script '+D.version:'')+(D&&D.dash?' · '+D.dash:'');return;}
+  if(VIEW==='home'){home();return;}
+  if(VIEW==='rep'){renderRep();return;}
   if(!D){$('view-'+VIEW).innerHTML='<div class="card">'+esc(T('Nothing yet – tap Refresh.'))+'</div>';return;}
-  $('upd').textContent=T('Updated')+' '+(D.updated||'')+(D._offline?' · '+T('Saved copy – offline'):'');
-  if(VIEW==='flags'){var bad=D.flags.filter(function(f){return !/🟢/.test(f[4]);});
-    $('view-flags').innerHTML='<div class="tiles" style="margin-bottom:10px"><div class="tile"><b class="due">🔴 '+D.counts.red+'</b></div><div class="tile"><b>🟠 '+D.counts.orange+'</b></div><div class="tile"><b>🟡 '+D.counts.yellow+'</b></div></div>'+
+  if(VIEW==='flags'){var bad=(D.flags||[]).filter(function(f){return !/🟢/.test(f[4]);});
+    $('view-flags').innerHTML=bhead(T('🚩 Flags'))+'<div class="tiles" style="margin-bottom:10px"><div class="tile"><b class="due">🔴 '+D.counts.red+'</b></div><div class="tile"><b>🟠 '+D.counts.orange+'</b></div><div class="tile"><b>🟡 '+D.counts.yellow+'</b></div></div>'+
       (bad.length?bad.map(function(f){var c=/🔴/.test(f[4])?'r':/🟠/.test(f[4])?'o':'y';return '<div class="flag '+c+'"><b>'+esc(f[4].split(' ')[0])+' '+esc(f[1])+' · '+f[2]+(f[3]!==''?' · ₹'+inr(f[3]):'')+'</b><small>'+esc(f[6])+'</small><small>➜ '+esc(f[5])+'</small></div>';}).join(''):'<div class="card clr">✅ '+esc(T('All OK'))+'</div>');}
-  if(VIEW==='over')$('view-over').innerHTML=card(T('Operations'),rows(D.ops))+card(T('Finance'),rows(D.fin))+card(T('Inventory'),rows(D.inv))+card(T('Maintenance'),rows(D.mnt))+(D.diaDrill?card(T('By diameter'),table(D.diaDrill[0],D.diaDrill.slice(1))+'<div style="height:10px"></div>'+table(D.diaCas[0],D.diaCas.slice(1))):'')+
+  if(VIEW==='over')$('view-over').innerHTML=bhead(T('📋 Overview'))+card(T('Operations'),rows(D.ops||[]))+card(T('Finance'),rows(D.fin||[]))+card(T('Inventory'),rows(D.inv||[]))+card(T('Maintenance'),rows(D.mnt||[]))+(D.diaDrill?card(T('By diameter'),table(D.diaDrill[0],D.diaDrill.slice(1))+'<div style="height:10px"></div>'+table(D.diaCas[0],D.diaCas.slice(1))):'')+
     card(T('Bits & hammers'),table(['Kind','ID','Footage','Life (ft)','Life used'],D.tools||[]));
-  if(VIEW==='months')$('view-months').innerHTML=card(T('Month'),table(['Month','Bores','Footage','Billed ₹','Received ₹','Vendor bills ₹','Salaries ₹','Office ₹','Diesel L'],(D.months||[]).map(function(m){return [m.month,m.bores,m.drillFt,m.billed,m.received,m.vBilled,m.salEarned,m.office,m.dieselL];})));
-  if(VIEW==='dues'){var A=D.aging||{},K=Object.keys(A);$('view-dues').innerHTML='<div class="tiles" style="margin-bottom:10px"><div class="tile"><b class="due">₹'+inr(D.dues.customers)+'</b><span>'+esc(T('Customers owe us'))+'</span></div><div class="tile"><b class="due">₹'+inr(D.dues.vendors)+'</b><span>'+esc(T('We owe vendors'))+'</span></div></div>'+
-    card(T('Customer'),table(['Customer'].concat(D.agingHead||[]).concat(['Total']),K.map(function(k){var a=A[k];return [k].concat(a).concat([a.reduce(function(x,y){return x+y;},0)]);}).sort(function(a,b){return b[b.length-1]-a[a.length-1];})));}
-  if(VIEW==='drill')$('view-drill').innerHTML=card(T('Driller'),table(['Month','Driller','Bores','Footage','Casing ft','Diesel L','Compressor h'],D.trends||[]));}
+  if(VIEW==='dues'){var A=D.aging||{},K=Object.keys(A),vd={},ed={},r2=function(n){return Math.round(n*100)/100;};
+    tab('vb').forEach(function(r){var k=nm(r['Vendor Name']),o=vd[k]||(vd[k]=[0,0]);o[0]+=num(r['Amount']);});tab('vp').forEach(function(r){var k=nm(r['Vendor Name']),o=vd[k]||(vd[k]=[0,0]);o[1]+=num(r['Amount']);});
+    tab('s').forEach(function(r){var k=nm(r['Employee Name']),o=ed[k]||(ed[k]=[0,0,0,0]);o[0]+=num(r['Earned']);o[2]+=num(r['Future Cut']);});
+    tab('e').forEach(function(r){var k=nm(r['Employee Name']),o=ed[k]||(ed[k]=[0,0,0,0]),a=num(r['Amount'])*(isIn(r)?-1:1),pu=String(r['Purpose']||'');if(/^(salary|advance)$/i.test(pu))o[1]+=a;else if(/cut|loan/i.test(pu))o[3]+=a;});
+    var VL=Object.keys(vd).map(function(k){return [k,r2(vd[k][0]),r2(vd[k][1]),r2(vd[k][0]-vd[k][1])];}).filter(function(x){return Math.abs(x[3])>0.5;}).sort(function(a,b){return b[3]-a[3];});
+    var EL=Object.keys(ed).map(function(k){var o=ed[k];return [k,r2(o[0]),r2(o[1]),r2(o[2]),r2(o[0]-o[1]-o[2]),r2(o[3]-o[2])];}).filter(function(x){return Math.abs(x[4])>0.5||Math.abs(x[5])>0.5;}).sort(function(a,b){return b[4]-a[4];});
+    var vt=VL.reduce(function(s,x){return s+Math.max(0,x[3]);},0),et=EL.reduce(function(s,x){return s+Math.max(0,x[4]);},0),hasF=!!(D.facts);
+    $('view-dues').innerHTML=bhead(T('💰 Dues'))+'<div class="tiles" style="margin-bottom:10px"><div class="tile"><b class="due">₹'+inr((D.dues||{}).customers)+'</b><span>'+esc(T('Customers owe us'))+'</span></div><div class="tile"><b class="due">₹'+inr(hasF?r2(vt):(D.dues||{}).vendors)+'</b><span>'+esc(T('We owe vendors'))+'</span></div>'+(hasF?'<div class="tile"><b class="due">₹'+inr(r2(et))+'</b><span>'+esc(T('Salaries due'))+'</span></div>':'')+'</div>'+
+    card(T('Customer'),table(['Customer'].concat(D.agingHead||[]).concat(['Total']),K.map(function(k){var a=A[k];return [k].concat(a).concat([a.reduce(function(x,y){return x+y;},0)]);}).sort(function(a,b){return b[b.length-1]-a[a.length-1];})))+
+    (hasF?card(T('Vendors'),VL.length?table(['Vendor','Billed ₹','Paid ₹','Pending ₹'],VL):'<div class="clr">✅ '+esc(T('All OK'))+'</div>')+
+      card(T('Employees & office').split(' &')[0],EL.length?table(['Employee','Earned ₹','Salary paid ₹','Future cut ₹','Salary due ₹','Cut money out ₹'],EL):'<div class="clr">✅ '+esc(T('All OK'))+'</div>'):'<div class="hint">'+esc(T('Some reports need the new Dashboard.gs in the Google script – see Deploy-Now step 1.'))+'</div>');}}
+function go(v,k){if(k)DSK=k;VIEW=v;render();window.scrollTo(0,0);}
 async function load(){if(!S.mailUrl||!S.mailKey){$('upd').textContent=T('Add the email link and key in ⚙ first.');return;}
   $('upd').textContent=T('Downloading…');
   try{var r=await fetch(S.mailUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:S.mailKey,type:'reports'})});var j=await r.json();
-    if(!j||!j.ok||!j.flags)throw new Error((j&&j.error)||'Update the Google script first.');D=j;localStorage.setItem(DKEY,JSON.stringify(j));render();}
+    if(!j||!j.ok||!j.flags)throw new Error((j&&j.error)||'Update the Google script first.');D=j;try{localStorage.setItem(DKEY,JSON.stringify(j));}catch(e){}DS=build();render();}
   catch(e){if(D){D._offline=1;render();}$('upd').textContent=T('Not loaded:')+' '+((e&&e.message)||e)+(D?' · '+T('Saved copy – offline'):'');}}
-$('tabrow').addEventListener('click',function(e){var b=e.target.closest('button');if(b){VIEW=b.getAttribute('data-tab');render();}});
-$('btnSet').addEventListener('click',function(){VIEW=VIEW==='set'?'flags':'set';render();});
+/* ================= events ================= */
+$('secrow').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.getAttribute('data-v');if(v==='act')go('rep','act');else go(v);});
+document.querySelector('main').addEventListener('click',function(e){var t=e.target.closest('[data-ds],[data-go],[data-home]');if(!t)return;
+  if(t.hasAttribute('data-ds'))go('rep',t.getAttribute('data-ds'));else if(t.hasAttribute('data-go'))go(t.getAttribute('data-go'));else go('home');});
+$('rBack').addEventListener('click',function(){go('home');});
+$('pSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var u=ui(DSK);u.p=b.getAttribute('data-p');if(u.p==='c'&&!u.from){u.from=today().slice(0,8)+'01';u.to=today();}renderRep();});
+$('pFrom').addEventListener('change',function(){var u=ui(DSK);u.from=this.value;u.to=$('pTo').value||today();u.p='c';renderRep();});$('pTo').addEventListener('change',function(){var u=ui(DSK);u.to=this.value;u.from=$('pFrom').value||'0000-01-01';u.p='c';renderRep();});
+$('fBox').addEventListener('change',function(e){var s=e.target.closest('select[data-fd]');if(!s)return;var u=ui(DSK),d=s.getAttribute('data-fd');if(s.value)u.f[d]=s.value;else delete u.f[d];if(u.g===d&&s.value)u.g='Month';renderRep();});
+$('fQ').addEventListener('input',function(){ui(DSK).q=this.value;renderRep();});
+$('fReset').addEventListener('click',function(){var u=ui(DSK);u.f={};u.q='';$('fQ').value='';renderRep();});
+$('fChips').addEventListener('click',function(e){var c=e.target.closest('[data-fx]');if(!c)return;var u=ui(DSK),k=c.getAttribute('data-fx');if(k==='__q'){u.q='';$('fQ').value='';}else delete u.f[k];renderRep();});
+$('gSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var u=ui(DSK);u.g=b.getAttribute('data-g');u.sk='';renderRep();});
+$('rTab').addEventListener('click',function(e){var h=e.target.closest('th[data-sk]');var u=ui(DSK);
+  if(h){var k=h.getAttribute('data-sk');if(!k){u.sk='';}else if(u.sk===k)u.sd=-(u.sd||-1);else{u.sk=k;u.sd=-1;}renderRep();return;}
+  var r=e.target.closest('tr[data-k]');if(r)drill(r.getAttribute('data-k'));});
+$('rCols').addEventListener('click',function(){var u=ui(DSK);u.all=!u.all;renderRep();});
+$('rCsv').addEventListener('click',csv);$('rPrint').addEventListener('click',printIt);
+$('btnSet').addEventListener('click',function(){go(VIEW==='set'?'home':'set');});
 $('btnLoad').addEventListener('click',load);
-$('sSave').addEventListener('click',function(){S.mailUrl=$('sUrl').value.trim();S.mailKey=$('sKey').value;localStorage.setItem(SKEY,JSON.stringify(S));load();VIEW='flags';render();});
+$('sSave').addEventListener('click',function(){S.mailUrl=$('sUrl').value.trim();S.mailKey=$('sKey').value;localStorage.setItem(SKEY,JSON.stringify(S));load();go('home');});
 function openU(u){if(!u)return;if(window.AndroidPrinter&&typeof window.AndroidPrinter.openUrl==='function')window.AndroidPrinter.openUrl(u);else window.open(u,'_blank');}
 $('btnXls').addEventListener('click',function(){openU(D&&D.excel);});$('btnSheet').addEventListener('click',function(){openU(D&&D.sheet);});
 function applyLang(){document.documentElement.lang=LANG==='te'?'te':'en';document.querySelectorAll('[data-t]').forEach(function(el){el.textContent=T(el.getAttribute('data-t'));});$('btnLang').textContent=LANG==='te'?'English':'తెలుగు';render();}
 $('btnLang').addEventListener('click',function(){LANG=LANG==='te'?'en':'te';localStorage.setItem(LKEY,LANG);applyLang();});
 window.addEventListener('online',load);
-applyLang();load();
+DS=build();applyLang();load();
+window.MBREP={calc:calc,build:function(){DS=build();return DS;},ui:ui,go:go,drill:drill,setD:function(x){D=x;DS=build();},range:range};
 try{if(!window.AndroidPrinter&&location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});}catch(e){}
 })();
 </script>
