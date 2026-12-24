@@ -9,9 +9,9 @@
 <title>MB Reports</title>
 <style>
 :root{--g:#00695C;--gl:#E6F2EF;--bg:#F4F6F5;--card:#fff;--tx:#1a1a1a;--mu:#5f6b66;--bd:#d6dfdb;--bad:#B3261E;--ok:#2E7D32;--y:#FFFDF2}
-@media (prefers-color-scheme:dark){:root{--gl:#22302b;--bg:#121614;--card:#1d2321;--tx:#eef2f0;--mu:#a7b3ae;--bd:#34403b;--bad:#EF7A6D;--y:#232a27}}
+/*night*/html.mbn{--gl:#22302b;--bg:#121614;--card:#1d2321;--tx:#eef2f0;--mu:#a7b3ae;--bd:#34403b;--bad:#EF7A6D;--y:#232a27}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-size:16px}
-header{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 12px 6px}
+header{position:sticky;top:0;z-index:5;background:var(--g);color:var(--on,#fff);padding:calc(env(safe-area-inset-top) + 10px) 12px 6px}
 .hrow{display:flex;align-items:center;gap:8px}.hrow h1{font-size:19px;margin:0;flex:1}
 .hb{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:7px 10px;font-size:15px}
 .secrow{display:flex;gap:4px;margin-top:8px;overflow-x:auto}
@@ -26,8 +26,8 @@ main{padding:12px;max-width:820px;margin:auto}
 .flag{border-inline-start:6px solid #2E7D32;padding:8px 10px;margin:6px 0;border-radius:8px;background:var(--y)}
 .flag.r{border-color:#B3261E}.flag.o{border-color:#B26A00}.flag.y{border-color:#C9A400}.flag small{display:block;color:var(--mu)}
 table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px;border-bottom:1px solid var(--bd);text-align:end;white-space:nowrap}th:first-child,td:first-child{text-align:start}
-th{background:var(--g);color:#fff;position:sticky;top:0}.tw{overflow-x:auto}
-.btn{background:var(--g);color:#fff;border:0;border-radius:12px;padding:12px;font-size:16px;font-weight:700;width:100%;margin-top:6px;font-family:inherit}.btn.alt{background:var(--card);color:var(--g);border:2px solid var(--g)}
+th{background:var(--g);color:var(--on,#fff);position:sticky;top:0}.tw{overflow-x:auto}
+.btn{background:var(--g);color:var(--on,#fff);border:0;border-radius:12px;padding:12px;font-size:16px;font-weight:700;width:100%;margin-top:6px;font-family:inherit}.btn.alt{background:var(--card);color:var(--g);border:2px solid var(--g)}
 .btn.sm{padding:6px 11px;font-size:13px;border-radius:8px;width:auto;margin:0}
 input,select{width:100%;padding:12px;font-size:17px;border:1px solid var(--bd);border-radius:10px;background:var(--y);color:var(--tx);font-family:inherit}
 label{display:block;font-size:13px;color:var(--mu);margin-bottom:4px}.f{margin-bottom:10px}.hint{font-size:13px;color:var(--mu)}.hidden{display:none!important}
@@ -39,7 +39,7 @@ label{display:block;font-size:13px;color:var(--mu);margin-bottom:4px}.f{margin-b
 .bkb{width:100%;margin-block-end:10px;padding:10px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{flex:1 1 auto;padding:10px 8px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font-size:14px;font-family:inherit}
-.seg button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.seg button.on{background:var(--g);color:var(--on,#fff);border-color:var(--g)}
 details.fold{margin-block:10px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 10px}
 details.fold summary{font-size:16px;font-weight:700;color:var(--g);cursor:pointer}
 details.fold summary small{font-size:12px;font-weight:400;color:var(--mu)}
@@ -51,7 +51,7 @@ details.fold summary small{font-size:12px;font-weight:400;color:var(--mu)}
 .rt{background:var(--gl);border-radius:10px;padding:8px 4px;text-align:center;min-width:0;overflow:hidden}
 .rt b{display:block;font-size:clamp(14px,4.3vw,19px);color:var(--g);white-space:nowrap}
 .rt span{font-size:11px;color:var(--mu)}.rt.red b{color:var(--bad)}.rt.grn b{color:var(--ok)}
-@media (prefers-color-scheme:dark){.rt b,.bhead h2,.card h2,details.fold summary{color:#8FD1BC}.btn.alt{color:#8FD1BC;border-color:#8FD1BC}}
+/*night*/html.mbn .rt b,html.mbn .bhead h2,html.mbn .card h2,html.mbn details.fold summary{color:var(--ac,#8FD1BC)}html.mbn .btn.alt{color:var(--ac,#8FD1BC);border-color:var(--ac,#8FD1BC)}
 .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .rbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;background:var(--card);border:1px solid var(--bd);border-inline-start:5px solid var(--g);border-radius:12px;padding:10px;font-family:inherit;color:var(--tx);min-width:0}
 .rbtn i{font-style:normal;font-size:24px}.rbtn b{font-size:15px}.rbtn small{font-size:12px;color:var(--mu);overflow-wrap:anywhere}
@@ -71,6 +71,47 @@ details.fold summary small{font-size:12px;font-weight:400;color:var(--mu)}
 .flagsum{display:flex;gap:8px;margin-block:0 12px}.flagsum button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--card);font-size:18px;font-weight:800;color:var(--tx);font-family:inherit}
 @media print{header,.bhead span,.bkb,details.fold,#pSeg,#pCus,.noprint,#upd,#btnLoad{display:none!important}body{background:#fff}main{max-width:none}.rtab td:first-child,.rtab th:first-child{position:static}}
 </style>
+<style id="mbtheme-css">
+/* 24-Dec-2026 themes: Auto/Day/Night + 5 colour themes + view options */
+html[data-th="sun"]{--g:#000000;--gl:#FFE14D;--y:#FFF59D;--bg:#FFFFFF;--card:#FFFFFF;--tx:#000000;--mu:#222222;--bd:#000000;--bad:#C00000;--ok:#006400;--ac:#000000;--on:#FFFFFF}
+html.mbn[data-th="sun"]{--g:#FFD400;--gl:#333333;--y:#3D3500;--bg:#000000;--card:#000000;--tx:#FFFFFF;--mu:#E6E6E6;--bd:#FFFFFF;--bad:#FF6B6B;--ok:#7CFC7C;--ac:#FFD400;--on:#000000}
+html[data-th="ocean"]{--g:#0D47A1;--gl:#DCE8F8;--y:#FFF4CC;--bg:#F2F6FB;--card:#FFFFFF;--tx:#14202E;--mu:#566577;--bd:#C7D5E6;--bad:#B3261E;--ok:#2E7D32;--ac:#0D47A1;--on:#FFFFFF}
+html.mbn[data-th="ocean"]{--g:#1E5AA8;--gl:#1E3050;--y:#3A3420;--bg:#0D1420;--card:#16202F;--tx:#E8EEF6;--mu:#9AAAC0;--bd:#2A3A52;--bad:#EF7A6D;--ok:#6FCF8A;--ac:#8EC5FF;--on:#FFFFFF}
+html[data-th="earth"]{--g:#8A3B12;--gl:#F6E3CF;--y:#FFF0C2;--bg:#FBF6F0;--card:#FFFFFF;--tx:#2A1A10;--mu:#6E5A4A;--bd:#E3D2C0;--bad:#B3261E;--ok:#2E7D32;--ac:#8A3B12;--on:#FFFFFF}
+html.mbn[data-th="earth"]{--g:#9A4A1C;--gl:#3A2618;--y:#3D3015;--bg:#17110D;--card:#221913;--tx:#F4ECE4;--mu:#BFA894;--bd:#3E2E22;--bad:#EF7A6D;--ok:#7FD38F;--ac:#F0B27A;--on:#FFFFFF}
+html[data-th="rig"]{--g:#37474F;--gl:#E3E8EB;--y:#FFF3CD;--bg:#ECEFF1;--card:#FFFFFF;--tx:#1A1A1A;--mu:#5F6B70;--bd:#CFD8DC;--bad:#B3261E;--ok:#2E7D32;--ac:#37474F;--on:#FFFFFF}
+html.mbn[data-th="rig"]{--g:#4A2E05;--gl:#2A1A05;--y:#2A1A05;--bg:#000000;--card:#0F0A04;--tx:#FFB84D;--mu:#C08A3E;--bd:#4A3410;--bad:#FF5A3C;--ok:#C9D65A;--ac:#FFC266;--on:#FFC266}
+html[data-th="sun"] section.card,html[data-th="sun"] input,html[data-th="sun"] select,html[data-th="sun"] textarea{border-width:2px}
+html.mbcomp section.card{padding:10px 12px !important;margin-bottom:8px !important}
+html.mbcomp .row{gap:6px !important}
+html.mbcomp input:not([type=checkbox]):not([type=radio]),html.mbcomp select,html.mbcomp textarea{padding:6px 8px !important;min-height:38px !important}
+html.mbcomp button,html.mbcomp .btn{padding-top:6px !important;padding-bottom:6px !important;min-height:36px !important}
+html.mbbold body,html.mbbold input,html.mbbold select,html.mbbold textarea,html.mbbold button{font-weight:600}
+html.mbbig button,html.mbbig .btn{min-height:54px !important;font-size:1.08em}
+html.mbbig input:not([type=checkbox]):not([type=radio]),html.mbbig select{min-height:50px !important;font-size:1.05em}
+html.mbbig input[type=checkbox],html.mbbig input[type=radio]{width:26px;height:26px}
+.mblook{display:grid;gap:8px;width:100%;margin-block-start:6px}
+.mblook .grp>span{min-width:92px;font-weight:700}
+.mblook .sw{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-inline-end:5px;border:1px solid rgba(128,128,128,.6)}
+html .gear{color:var(--on,#fff);border-color:var(--on,#fff)}
+html .rt.big b{color:var(--on,#fff)}html .rt.big span{color:var(--on,#dfe);opacity:.88}
+html header .hb,html header .secrow button{color:var(--on,#fff)}html header .secrow button.on{border-bottom-color:var(--on,#fff)}
+</style>
+<script id="mbtheme-early">
+(function(){try{var d=document.documentElement,mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+function gv(k,def){try{return localStorage.getItem(k)||def;}catch(e){return def;}}
+function ap(){try{var m=gv('mb_mode','auto'),t=gv('mb_theme','forest'),v=gv('mb_view','');
+ var n=m==='night'||(m!=='day'&&!!(mq&&mq.matches));
+ if(d.classList){d.classList.toggle('mbn',n);['mbcomp','mbbold','mbbig'].forEach(function(c){d.classList.toggle(c,v.indexOf(c)>=0);});}
+ d.setAttribute('data-th',t);if(d.style)d.style.colorScheme=n?'dark':'light';
+ var mt=document.querySelector&&document.querySelector('meta[name="theme-color"]');
+ if(mt&&window.getComputedStyle){var c=(getComputedStyle(d).getPropertyValue('--g')||'').trim();if(c)mt.setAttribute('content',c);}
+}catch(e){}}
+window.MBTHEME={apply:ap,get:gv};ap();
+if(mq){if(mq.addEventListener)mq.addEventListener('change',ap);else if(mq.addListener)mq.addListener(ap);}
+document.addEventListener&&document.addEventListener('DOMContentLoaded',ap);
+}catch(e){}})();
+</script>
 </head>
 <body>
 <header><div class="hrow"><h1 data-t="Manikanta Borewells – Reports">Manikanta Borewells – Reports</h1><button class="hb" id="btnLang" type="button">తెలుగు</button><button class="hb" id="btnSet" type="button">⚙</button></div>
@@ -117,7 +158,7 @@ details.fold summary small{font-size:12px;font-weight:400;color:var(--mu)}
 </main>
 <script>
 (function(){'use strict';
-var APPV='2.4';
+var APPV='2.5';
 var SKEY='mb_rep_settings',DKEY='mb_rep_data',LKEY='mb_rep_lang',UKEY='mb_rep_ui';
 var DEF={mailUrl:'https://script.google.com/macros/s/AKfycbzPbLxHSnNRd4hTyZ98Xjr0BYrgDhpABCywbIvF5fcPChPRHxSz9MOXS4IZVarpleXP/exec',mailKey:''};
 var S=JSON.parse(localStorage.getItem(SKEY)||'{}');Object.keys(DEF).forEach(function(k){if(!S[k]&&DEF[k])S[k]=DEF[k];});
@@ -175,7 +216,7 @@ function ymd(t){t=String(t==null?'':t).trim();if(!t)return '';var m;
   var x=new Date(t);return isNaN(x)?'':x.getFullYear()+'-'+p2(x.getMonth()+1)+'-'+p2(x.getDate());}
 function monD(r){var v=ymd(r['Month']);return v?v.slice(0,7)+'-01':r['Date'];}
 function nm(s){s=String(s==null?'':s).replace(/\s+/g,' ').trim();return s||'—';}
-function size(s){s=String(s||'');return /10/.test(s)?'10 inch':/7/.test(s)?'7 inch':(s.trim()||'—');}
+function size(s){s=String(s||'');var m=/(\d+(?:\.\d+)?)/.exec(s);return m?m[1]+' inch':(s.trim()||'—');}
 function tankOf(s){s=String(s||'');return /rig/i.test(s)?'Rig truck':/sup/i.test(s)?'Support truck':/stor/i.test(s)?'Storage tank':nm(s);}
 function list(s){var a=String(s||'').split(/\s*[,+&\/]\s*/).map(function(x){return x.trim();}).filter(Boolean);return a.length?a:['—'];}
 function R(d,v,m,lab){return {d:ymd(d),v:v,m:m,lab:lab};}
@@ -230,10 +271,13 @@ function build0(){ERR=[];var F=D&&D.facts,X={};
     var dA=0,dL=0;tab('f').forEach(function(f){if(/^cust/i.test(f['Paid By']||''))return;var L=num(f['Litres']),a=num(f['Amount'])||L*num(f['Rate']);if(a>0&&L>0){dA+=a;dL+=L;}});
     var dRate=dL?dA/dL:(num(S0.diesel)||94);
     var cs={},cAll=[0,0];tab('c').forEach(function(c){if(/^cust/i.test(c['Loaded From']||''))return;var a=num(c['Amount']),ft=num(c['Total ft']);if(a>0&&ft>0){var k=size(c['Pipe Size']),o=cs[k]||(cs[k]=[0,0]);o[0]+=a;o[1]+=ft;cAll[0]+=a;cAll[1]+=ft;}});
-    var cRate=function(k){var o=cs[k];return o?o[0]/o[1]:(cAll[1]?cAll[0]/cAll[1]:0);};
+    /* 2.6: casing price also from the vendor bills (pipes lines: amount ÷ (pipes × feet per pipe)) when the loads carry no price; Special priced separately */
+    var pft=num(S0.pipeFt)||20,cst={};tab('vb').forEach(function(r){var it=String(r['Item']||'');if(!it||/pvc|column/i.test(it)||!/casing|pipe/i.test(it))return;var a=num(r['Amount']),ft=num(r['Qty'])*pft;if(!(a>0&&ft>0))return;
+      var k=size(it.replace(/[^0-9.]/g,'')),sp=/^spec/i.test(r['Casing Type']||'')||/special/i.test(it);if(!cs[k]||cs[k].vb){var o=cs[k]||(cs[k]=[0,0]);o.vb=1;o[0]+=a;o[1]+=ft;cAll[0]+=a;cAll[1]+=ft;}var t=cst[k+'|'+(sp?'S':'N')]||(cst[k+'|'+(sp?'S':'N')]=[0,0]);t[0]+=a;t[1]+=ft;});
+    var cRate=function(k,sp){var t=sp!=null&&cst[k+'|'+(sp?'S':'N')];if(t&&t[1])return t[0]/t[1];var o=cs[k];return o?o[0]/o[1]:(cAll[1]?cAll[0]/cAll[1]:0);};
     var life={Bit:num(S0.bitLife)||12000,Hammer:num(S0.hammerLife)||50000},tr={},kr={Bit:[0,0],Hammer:[0,0]};
     tab('t').forEach(function(t){var a=num(t['Amount']),id=String(t['Tool ID']||'').trim(),kd=/ham/i.test(t['Kind']||'')?'Hammer':'Bit';if(!(a>0)||!id)return;var r=a/(num(t['Estimated Life ft'])||life[kd]);tr[id]=(tr[id]||0)+r;kr[kd][0]+=r;kr[kd][1]++;});
-    var totFt=0;lg.forEach(function(l){totFt+=num(l['Drilling Depth ft'])+num(l['Casing Depth ft'])+num(l['Support Casing ft']);});
+    var totFt=0;lg.forEach(function(l){totFt+=num(l['Drilling Depth ft']);});
     var vk={Bit:0,Hammer:0},isMat=function(s){return /diesel|pipe|casing|hammer|\bbits?\b/i.test(s);};
     tab('vb').forEach(function(r){var s=(r['Supplies']||'')+' '+(r['Item']||'');if(/hammer/i.test(s))vk.Hammer+=num(r['Amount']);else if(/\bbits?\b/i.test(s))vk.Bit+=num(r['Amount']);});
     var kRate=function(kd){return kr[kd][1]?kr[kd][0]/kr[kd][1]:(totFt?vk[kd]/totFt:0);};
@@ -249,9 +293,11 @@ function build0(){ERR=[];var F=D&&D.facts,X={};
       var cust=b?(b['Customer Name']||String(b['Customer']||'').split(' - ')[0]):l['Customer'],ft=b?num(b['Depth']):0;
       if(l){fail=/fail/i.test(l['Result']||'');ft=num(l['Drilling Depth ft'])||ft;
         dsl=(num(l['Rig Truck Diesel Used L'])+num(l['Support Truck Diesel Used L'])+num(l['Storage Tank Diesel Used L']))*dRate;
-        if(!fail)cas=num(l['Company Casing ft'])*cRate(size(l['Casing Diameter']||(/^\s*8/.test(l['Drilling Diameter']||'')?'10':'7')));
-        tool=num(l['Drilling Depth ft'])*(tRate(l['Drilling Hammer ID'],'Hammer')+tRate(l['Drilling Bit ID'],'Bit'))+num(l['Casing Depth ft'])*(tRate(l['Casing Hammer ID'],'Hammer')+tRate(l['Casing Bit ID'],'Bit'))
-          +num(l['Support Casing ft'])*(tRate(l['Support Hammer ID'],'Hammer')+tRate(l['Support Bit ID'],'Bit'));}
+        if(!fail){var cdz=size(l['Casing Diameter']||(/^\s*8/.test(l['Drilling Diameter']||'')?'10':'7'));cas=num(l['Company Casing ft'])*cRate(cdz,/^spec/i.test(l['Casing Type']||''));
+          if(num(l['Support Casing ft'])>0&&!/cust/i.test(l['Support Casing By']||'')&&/yes/i.test(l['Support Casing']||'yes')){var bigK=Object.keys(cs).sort(function(a,b){return parseFloat(b)-parseFloat(a);})[0];cas+=num(l['Support Casing ft'])*(bigK?cRate(bigK):cRate(cdz));}}
+        var sf=/^n/i.test(l['Support Casing']||'')?0:num(l['Support Casing ft']),cz=num(l['Casing Depth ft']),gd=Math.max(0,num(l['Drilling Depth ft'])-Math.max(cz,sf)),gc=Math.max(0,cz-sf);
+        tool=gd*(tRate(l['Drilling Hammer ID'],'Hammer')+tRate(l['Drilling Bit ID'],'Bit'))+gc*(tRate(l['Casing Hammer ID'],'Hammer')+tRate(l['Casing Bit ID'],'Bit'))
+          +sf*(tRate(l['Support Hammer ID'],'Hammer')+tRate(l['Support Bit ID'],'Bit'));}
       else fail=/fail/i.test(b['Casing By']||'');
       mar.push(R(o.d,{'Customer':nm(cust),'Village':nm(b?b['Location']:l['Village']),'Driller':l?list(l['Driller']):['—'],'Drilling dia':nm(l?l['Drilling Diameter']:b['Diameter']),'Result':fail?'Fail':'Pass','Billed?':b?'Billed':'Not billed','Bore log?':l?'Yes':'No'},
         {bores:1,ft:ft,billed:b?num(b['Total Bill']):0,dsl:dsl,cas:cas,tool:tool,ovh:m&&bm[m]?(oh[m]||0)/bm[m]:0,mnt:m&&bm[m]?(mh[m]||0)/bm[m]:0},id+' · '+nm(cust)+' · '+dmy(o.d)+(b?'':' · '+T('not billed'))+(l?'':' · '+T('no bore log'))));});
@@ -499,8 +545,8 @@ input.mbbad,select.mbbad,.seg.mbbad{outline:2px solid #B3261E;outline-offset:1px
 .mbtop{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-block-end:12px}
 .mbtop .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .mbtop button{padding:9px 12px;border-radius:10px;border:1px solid var(--bd,#ccc);background:var(--card,#fff);color:var(--tx,#111);font-size:15px;font-weight:700}
-.mbtop button.on{background:var(--g,#1B4D42);color:#fff;border-color:var(--g,#1B4D42)}
-.mbtop .sync button{background:var(--g,#1B4D42);color:#fff;border-color:var(--g,#1B4D42)}
+.mbtop button.on{background:var(--g,#1B4D42);color:var(--on,#fff);border-color:var(--g,#1B4D42)}
+.mbtop .sync button{background:var(--g,#1B4D42);color:var(--on,#fff);border-color:var(--g,#1B4D42)}
 .mbleg{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:14px;margin-block:6px}
 .mbleg span{padding:6px 8px;border-radius:8px;border:1px solid var(--bd,#ccc)}
 .mbact{font-size:13px;max-height:360px;overflow:auto}.mbact div{padding:5px 0;border-block-end:1px dashed var(--bd,#ccc)}
@@ -515,14 +561,34 @@ function cfg(){try{var s=JSON.parse(localStorage.getItem(C.skey)||'{}');return {
 /* ---- font size (shared by all apps on this phone) ---- */
 var FS=parseFloat(localStorage.getItem('mb_font')||'1')||1;
 function applyFS(){document.body.style.zoom=FS;}
+
+/* ---- 24-Dec-2026 look: Auto/Day/Night, theme, spacing, bold, big buttons ---- */
+var LKTA={'Look':'தோற்றம்','Day / Night':'பகல் / இரவு','Auto (phone)':'தானியங்கி (போன்)','Day':'பகல்','Night':'இரவு','Theme':'தீம்','Forest Green':'காட்டு பச்சை','Sunlight':'வெயில் (வெளியே)','Ocean Blue':'கடல் நீலம்','Saffron Earth':'காவி மண்','Night Rig':'இரவு ரிக்','Spacing':'இடைவெளி','Comfortable':'விசாலம்','Compact':'நெருக்கம்','Bold text':'தடித்த எழுத்து','Big buttons':'பெரிய பொத்தான்கள்','Auto follows the phone\'s dark mode setting. Your choice is saved on this phone.':'தானியங்கி போனின் இருண்ட பயன்முறை அமைப்பைப் பின்பற்றும். உங்கள் தேர்வு இந்த போனில் சேமிக்கப்படும்.'};
+function lkTA(){try{if(window.MBTA){for(var k in LKTA)if(!window.MBTA[k])window.MBTA[k]=LKTA[k];}}catch(e){}}
+function lkGet(k,d){try{return localStorage.getItem(k)||d;}catch(e){return d;}}
+function lkSet(k,v){var mp={mode:'mb_mode',theme:'mb_theme'};try{
+  if(mp[k])localStorage.setItem(mp[k],v);
+  else{var cur=lkGet('mb_view','').split(' ').filter(function(x){return x;});
+    if(k==='space'){cur=cur.filter(function(x){return x!=='mbcomp';});if(v==='compact')cur.push('mbcomp');}
+    else{var c=k==='bold'?'mbbold':'mbbig';var i=cur.indexOf(c);if(i>=0)cur.splice(i,1);else cur.push(c);}
+    localStorage.setItem('mb_view',cur.join(' '));}
+}catch(e){}if(window.MBTHEME)window.MBTHEME.apply();}
+function lookHtml(){lkTA();var m=lkGet('mb_mode','auto'),t=lkGet('mb_theme','forest'),v=lkGet('mb_view','');
+  function b(k,val,lab,on){return '<button type="button" data-ms="'+k+':'+val+'" class="'+(on?'on':'')+'">'+lab+'</button>';}
+  var TH=[['forest','Forest Green','అడవి ఆకుపచ్చ','#1B4D42'],['sun','Sunlight','ఎండ (బయట)','#000000;box-shadow:inset 0 0 0 3px #FFD400'],['ocean','Ocean Blue','సముద్ర నీలం','#0D47A1'],['earth','Saffron Earth','కాషాయ మట్టి','#8A3B12'],['rig','Night Rig','రాత్రి రిగ్','#FFB84D;box-shadow:inset 0 0 0 4px #000']];
+  return '<div class="mblook"><div class="grp"><span>'+L('Day / Night','పగలు / రాత్రి')+'</span>'+b('mode','auto','📱 '+L('Auto (phone)','ఆటో (ఫోన్)'),m==='auto')+b('mode','day','☀ '+L('Day','పగలు'),m==='day')+b('mode','night','🌙 '+L('Night','రాత్రి'),m==='night')+'</div>'
+   +'<div class="grp"><span>'+L('Theme','థీమ్')+'</span>'+TH.map(function(x){return b('theme',x[0],'<i class="sw" style="background:'+x[3]+'"></i>'+L(x[1],x[2]),t===x[0]);}).join('')+'</div>'
+   +'<div class="grp"><span>'+L('Spacing','ఖాళీ')+'</span>'+b('space','comfy',L('Comfortable','విశాలం'),v.indexOf('mbcomp')<0)+b('space','compact',L('Compact','దగ్గరగా'),v.indexOf('mbcomp')>=0)
+   +b('bold','1','<b>B</b> '+L('Bold text','బోల్డ్ అక్షరాలు'),v.indexOf('mbbold')>=0)+b('big','1','⬛ '+L('Big buttons','పెద్ద బటన్లు'),v.indexOf('mbbig')>=0)+'</div>'
+   +'<div class="hint">'+L('Auto follows the phone\'s dark mode setting. Your choice is saved on this phone.','ఆటో ఫోన్ డార్క్ మోడ్ సెట్టింగ్‌ను అనుసరిస్తుంది. మీ ఎంపిక ఈ ఫోన్‌లో సేవ్ అవుతుంది.')+'</div></div>';}
 /* ---- Settings: top bar ---- */
 function bar(){var set=$(C.set);if(!set)return;var b=$('mbTop');if(!b){b=document.createElement('div');b.id='mbTop';b.className='mbtop';set.insertBefore(b,set.firstChild);
-    b.addEventListener('click',function(ev){var x=ev.target.closest('button');if(!x)return;var f=x.getAttribute('data-fs');
+    b.addEventListener('click',function(ev){var x=ev.target.closest('button');if(!x)return;var ms=x.getAttribute('data-ms');if(ms){var mp=ms.split(':');lkSet(mp[0],mp[1]);bar();return;}var f=x.getAttribute('data-fs');
       if(f){FS=f==='-'?Math.max(0.85,Math.round((FS-0.1)*100)/100):f==='+'?Math.min(1.5,Math.round((FS+0.1)*100)/100):1;localStorage.setItem('mb_font',String(FS));applyFS();bar();return;}
       if(x.hasAttribute('data-up')&&$(C.up))$(C.up).click();
       if(x.hasAttribute('data-down')&&$(C.down))$(C.down).click();});}
   b.innerHTML='<div class="grp"><span>'+L('Text size','అక్షరాల సైజు')+'</span><button type="button" data-fs="-">A−</button><button type="button" data-fs="0" class="'+(FS===1?'on':'')+'">A</button><button type="button" data-fs="+">A+</button></div>'
-   +(C.noSync?'':'<div class="grp sync"><button type="button" data-up="1">⤒ '+L('Upload','అప్‌లోడ్')+'</button><button type="button" data-down="1">⤓ '+L('Download','డౌన్‌లోడ్')+'</button></div>');
+   +(C.noSync?'':'<div class="grp sync"><button type="button" data-up="1">⤒ '+L('Upload','అప్‌లోడ్')+'</button><button type="button" data-down="1">⤓ '+L('Download','డౌన్‌లోడ్')+'</button></div>')+lookHtml();
   var g=$('mbExtra');if(!g){g=document.createElement('section');g.id='mbExtra';g.className='card';set.appendChild(g);
     g.addEventListener('click',function(ev){if(ev.target.closest('[data-act-load]'))loadAct();});}
   g.innerHTML='<h2>'+L('Colour guide (all apps)','రంగుల గైడ్ (అన్ని యాప్‌లు)')+'</h2><div class="mbleg">'
@@ -552,6 +618,23 @@ function autoDown(gap){var c=cfg();if(!c.url||!c.key||navigator.onLine===false)r
   window.confirm=ask;try{$(C.down).click();}catch(e){done();}setTimeout(done,20000);}
 /* upload what is waiting, then bring in other phones' work */
 function syncNow(gap){sendNow();setTimeout(function(){autoDown(gap);},800);}
+/* ---- 24-Dec-2026: pull down at the top of any page to refresh from the Google Sheet ---- */
+(function(){var y0=null,dy=0,ind=null,TH=75;
+Object.assign(LKTA,{'Pull to refresh':'புதுப்பிக்க இழுக்கவும்','Release to refresh':'புதுப்பிக்க விடுங்கள்','Loading from the Google Sheet…':'கூகுள் ஷீட்டிலிருந்து ஏற்றுகிறது…','No internet – showing what is on this phone':'இணையம் இல்லை – இந்த போனில் உள்ளதைக் காட்டுகிறது'});
+function box(){if(!ind){ind=document.createElement('div');ind.id='mbPtr';ind.style.cssText='position:fixed;left:50%;top:0;transform:translate(-50%,-70px);z-index:99;background:var(--card,#fff);color:var(--tx,#111);border:1px solid var(--bd,#ccc);border-radius:20px;padding:8px 16px;font-weight:700;font-size:15px;box-shadow:0 2px 10px rgba(0,0,0,.25);transition:transform .15s;white-space:nowrap;pointer-events:none';document.body.appendChild(ind);}return ind;}
+function hide(){if(ind)ind.style.transform='translate(-50%,-70px)';}
+function atTop(){return (window.pageYOffset||document.documentElement.scrollTop||document.body.scrollTop||0)<=0;}
+function inScroller(t){try{for(var n=t;n&&n!==document.body;n=n.parentNode){if(n.scrollTop>0)return true;}}catch(e){}return false;}
+document.addEventListener('touchstart',function(e){y0=null;if(!atTop()||!e.touches||e.touches.length!==1||inScroller(e.target))return;y0=e.touches[0].clientY;dy=0;},{passive:true});
+document.addEventListener('touchmove',function(e){if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy<=10||!atTop()){hide();return;}lkTA();var x=box(),d=Math.min(dy,TH*1.6);
+  x.textContent=dy>TH?'↻ '+L('Release to refresh','వదిలితే రిఫ్రెష్ అవుతుంది'):'↓ '+L('Pull to refresh','రిఫ్రెష్ కోసం కిందికి లాగండి');x.style.transform='translate(-50%,'+Math.round(d*0.6)+'px)';},{passive:true});
+document.addEventListener('touchend',function(){if(y0==null)return;var ok=dy>TH&&atTop();y0=null;if(!ok){hide();return;}var x=box();lkTA();
+  if(navigator.onLine===false)x.textContent='⚠ '+L('No internet – showing what is on this phone','ఇంటర్నెట్ లేదు – ఈ ఫోన్‌లో ఉన్నవి చూపిస్తోంది');
+  else{x.textContent='⟳ '+L('Loading from the Google Sheet…','గూగుల్ షీట్ నుండి లోడ్ అవుతోంది…');try{syncNow(1);}catch(e){}}
+  setTimeout(hide,2000);},{passive:true});
+document.addEventListener('touchcancel',function(){y0=null;hide();},{passive:true});
+})();
+
 window.MBSYNC=syncNow;
 /* ---- ↺ Reset filters (for screens that did not have one) ---- */
 function resets(){(C.resets||[]).forEach(function(ids){var els=ids.map($).filter(Boolean);if(!els.length||$('mbR_'+ids[0]))return;
